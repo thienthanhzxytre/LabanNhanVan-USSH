@@ -1,0 +1,2390 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>La Bàn Nhân Văn — Bản Đồ Dẫn Đường Tân Sinh Viên USSH (336 Nguyễn Trãi)</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Be Vietnam Pro, Playfair Display & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@500;600;700&family=Playfair+Display:ital,wght@0,700;0,800;1,700&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Be Vietnam Pro"', 'sans-serif'],
+            serif: ['"Playfair Display"', 'serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            ussh: {
+              red: '#8B1E24',
+              crimson: '#A61C24',
+              redLight: '#FDF2F2',
+              gold: '#F5C84C',
+              goldDark: '#D99B26',
+              goldDeep: '#92600A',
+              green: '#2D6A4F',
+              greenLight: '#40916C',
+              greenSoft: '#ECFDF5',
+              paper: '#FAF8F5',
+              ink: '#18181B',
+            }
+          },
+          boxShadow: {
+            'card': '0 10px 30px -5px rgba(24, 24, 27, 0.08), 0 4px 10px -2px rgba(24, 24, 27, 0.04)',
+            'float': '0 20px 40px -10px rgba(139, 30, 36, 0.16), 0 8px 16px -6px rgba(24, 24, 27, 0.08)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Nền giấy kiến trúc tinh tế */
+    body {
+      background-color: #FAF8F5;
+      color: #18181B;
+      overflow: hidden;
+      touch-action: manipulation;
+    }
+
+    .campus-grid-bg {
+      background-color: #FAF8F5;
+      background-image:
+        radial-gradient(rgba(139, 30, 36, 0.11) 1px, transparent 1px),
+        linear-gradient(to right, rgba(217, 155, 38, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(217, 155, 38, 0.06) 1px, transparent 1px);
+      background-size: 24px 24px, 96px 96px, 96px 96px;
+    }
+
+    /* Tùy chỉnh thanh cuộn mảnh đẹp */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(139, 30, 36, 0.22);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(139, 30, 36, 0.42);
+    }
+
+    /* Hiệu ứng tương tác các khối nhà trên SVG */
+    .building-group {
+      cursor: pointer;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), filter 0.22s ease;
+    }
+    .building-group:hover {
+      filter: drop-shadow(0 8px 14px rgba(139, 30, 36, 0.22));
+    }
+    .building-group.is-selected .building-top {
+      stroke: #8B1E24 !important;
+      stroke-width: 3.5px !important;
+    }
+    .building-group.is-dimmed {
+      opacity: 0.28;
+    }
+
+    /* Hiệu ứng đường dẫn đường chuyển động */
+    @keyframes dashFlow {
+      to {
+        stroke-dashoffset: -36;
+      }
+    }
+    .route-animated-path {
+      stroke-dasharray: 12 6;
+      animation: dashFlow 0.9s linear infinite;
+    }
+
+    /* Hiệu ứng nhịp đập cho điểm đích & vị trí hiện tại */
+    @keyframes pulseRing {
+      0% {
+        transform: scale(0.85);
+        opacity: 0.85;
+      }
+      70% {
+        transform: scale(1.9);
+        opacity: 0;
+      }
+      100% {
+        transform: scale(1.9);
+        opacity: 0;
+      }
+    }
+    .pulse-ring {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: pulseRing 1.8s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+    }
+
+    /* Ẩn thanh cuộn ngang cho dải chip nhanh */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="h-screen w-screen flex flex-col select-none">
+
+  <!-- ==================== HEADER ==================== -->
+  <header class="z-30 bg-white/95 backdrop-blur-md border-b border-stone-200/90 px-3 sm:px-5 py-2.5 flex items-center justify-between gap-2 shadow-sm shrink-0">
+    <!-- Thương hiệu La Bàn Nhân Văn -->
+    <div class="flex items-center gap-2.5 min-w-0">
+      <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-ussh-red to-ussh-crimson text-white flex items-center justify-center shadow-md shrink-0 relative overflow-hidden">
+        <!-- Biểu tượng la bàn kết hợp sách mở -->
+        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="9" stroke-opacity="0.35" />
+          <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" fill="#F5C84C" stroke="#F5C84C" stroke-width="1.2"/>
+          <circle cx="12" cy="12" r="1.4" fill="#8B1E24"/>
+        </svg>
+      </div>
+      <div class="min-w-0">
+        <div class="flex items-center gap-2">
+          <h1 class="font-serif font-bold text-base sm:text-lg text-ussh-red tracking-tight truncate">
+            La Bàn Nhân Văn
+          </h1>
+          <span class="hidden md:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-amber-100 text-amber-900 border border-amber-300/70">
+            USSH · 336 Nguyễn Trãi
+          </span>
+        </div>
+        <p class="text-[11px] sm:text-xs text-stone-500 truncate">
+          Bản đồ dẫn đường vi mô &amp; bí kíp khuôn viên dành cho tân sinh viên
+        </p>
+      </div>
+    </div>
+
+    <!-- Cụm nút hành động nhanh trên Header -->
+    <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+      <!-- Nút check-in vị trí đứng hiện tại -->
+      <button id="btnOpenCheckin" type="button"
+        class="flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl text-xs font-semibold bg-ussh-redLight text-ussh-red border border-red-200 hover:bg-red-100/80 active:scale-95 transition">
+        <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <path d="M12 21s-6-5.33-6-10a6 6 0 1 1 12 0c0 4.67-6 10-6 10z"/>
+          <circle cx="12" cy="11" r="2.2"/>
+        </svg>
+        <span class="hidden sm:inline">Tôi đang đứng ở...</span>
+        <span class="sm:hidden">Vị trí</span>
+      </button>
+
+      <!-- Nút bật/tắt chế độ tự ghim điểm -->
+      <button id="btnTogglePinMode" type="button"
+        class="flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl text-xs font-semibold bg-stone-100 text-stone-700 border border-stone-200 hover:bg-amber-50 hover:border-amber-300 hover:text-amber-900 active:scale-95 transition">
+        <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <path d="M12 5v14M5 12h14" stroke-linecap="round"/>
+        </svg>
+        <span class="hidden sm:inline">Ghim chú thích</span>
+        <span class="sm:hidden">Ghim</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN WORKSPACE ==================== -->
+  <div class="flex-1 flex flex-col lg:flex-row relative overflow-hidden">
+
+    <!-- ==================== SIDEBAR / DRAWER ĐIỀU KHIỂN ==================== -->
+    <aside id="controlDrawer"
+      class="z-20 w-full lg:w-[410px] xl:w-[430px] bg-white/95 backdrop-blur-md border-t lg:border-t-0 lg:border-r border-stone-200/90 flex flex-col shadow-card transition-all duration-300 order-2 lg:order-1 h-[50vh] lg:h-full shrink-0">
+
+      <!-- Thanh kéo mở rộng/thu gọn trên Mobile -->
+      <div id="mobileDrawerHandle" class="lg:hidden flex items-center justify-between px-4 py-2 border-b border-stone-100 bg-stone-50/80 cursor-pointer">
+        <div class="flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-ussh-red"></span>
+          <span id="mobileDrawerTitle" class="text-xs font-bold text-stone-700 uppercase tracking-wider">Tìm đường &amp; Tra cứu tòa nhà</span>
+        </div>
+        <button id="btnToggleDrawerHeight" type="button" class="text-xs font-semibold text-ussh-red px-2 py-1 rounded-lg bg-red-50">
+          Mở rộng ▲
+        </button>
+      </div>
+
+      <!-- Khu vực Tìm kiếm & Lập lộ trình (Cố định phía trên Sidebar) -->
+      <div class="p-3.5 sm:p-4 border-b border-stone-200/80 bg-gradient-to-b from-white to-stone-50/50 space-y-3 shrink-0">
+
+        <!-- Thanh tìm kiếm theo tòa nhà hoặc nhu cầu tân sinh viên -->
+        <div class="relative">
+          <div class="flex items-center bg-stone-100/90 focus-within:bg-white border border-stone-200 focus-within:border-ussh-red focus-within:ring-2 focus-within:ring-red-100 rounded-xl px-3 py-2.5 transition">
+            <svg class="w-4 h-4 text-stone-400 mr-2.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <circle cx="11" cy="11" r="8"/>
+              <path d="m21 21-4.3-4.3" stroke-linecap="round"/>
+            </svg>
+            <input id="searchInput" type="text" autocomplete="off"
+              placeholder="Tìm nhà A-B, P.304, nộp hồ sơ, ăn trưa, gửi xe..."
+              class="w-full bg-transparent text-sm text-stone-800 placeholder-stone-400 focus:outline-none select-text" />
+            <button id="btnClearSearch" type="button" class="hidden text-stone-400 hover:text-stone-700 p-1">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M18 6 6 18M6 6l12 12" stroke-linecap="round"/>
+              </svg>
+            </button>
+          </div>
+
+          <!-- Dropdown kết quả tìm kiếm thông minh -->
+          <div id="searchResultsDropdown"
+            class="hidden absolute left-0 right-0 top-full mt-1.5 bg-white rounded-2xl border border-stone-200 shadow-float max-h-64 overflow-y-auto z-40 divide-y divide-stone-100">
+          </div>
+        </div>
+
+        <!-- Dải Chip Gợi Ý Nhanh 1 Chạm -->
+        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+          <span class="text-[11px] font-semibold text-stone-400 shrink-0 mr-0.5">Nhanh:</span>
+          <button type="button" data-quick-dest="node_a"
+            class="quick-chip shrink-0 px-2.5 py-1 rounded-full text-xs font-medium bg-amber-50 text-amber-900 border border-amber-200/80 hover:bg-amber-100 transition">
+            📄 Nộp hồ sơ (Nhà A)
+          </button>
+          <button type="button" data-quick-dest="node_canteen"
+            class="quick-chip shrink-0 px-2.5 py-1 rounded-full text-xs font-medium bg-emerald-50 text-emerald-900 border border-emerald-200/80 hover:bg-emerald-100 transition">
+            🍜 Canteen
+          </button>
+          <button type="button" data-quick-dest="node_ab"
+            class="quick-chip shrink-0 px-2.5 py-1 rounded-full text-xs font-medium bg-stone-100 text-stone-700 border border-stone-200 hover:bg-stone-200/70 transition">
+            🏫 Nhà A-B
+          </button>
+          <button type="button" data-quick-dest="node_g"
+            class="quick-chip shrink-0 px-2.5 py-1 rounded-full text-xs font-medium bg-stone-100 text-stone-700 border border-stone-200 hover:bg-stone-200/70 transition">
+            📐 Nhà G &amp; I
+          </button>
+          <button type="button" data-quick-dest="gate_2"
+            class="quick-chip shrink-0 px-2.5 py-1 rounded-full text-xs font-medium bg-blue-50 text-blue-900 border border-blue-200 hover:bg-blue-100 transition">
+            🚪 Lối tắt Cổng 2
+          </button>
+        </div>
+
+        <!-- Bộ chọn Điểm xuất phát -> Điểm đến -->
+        <div class="bg-stone-50 rounded-2xl p-2.5 border border-stone-200/80 space-y-2">
+          <div class="flex items-center gap-2">
+            <!-- Cột icon nối điểm đi - điểm đến -->
+            <div class="flex flex-col items-center justify-center gap-1 pl-1">
+              <span class="w-2.5 h-2.5 rounded-full bg-blue-600 ring-2 ring-blue-200"></span>
+              <span class="w-0.5 h-5 bg-stone-300 rounded-full"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-ussh-red ring-2 ring-red-200"></span>
+            </div>
+
+            <!-- 2 ô Select -->
+            <div class="flex-1 space-y-1.5 min-w-0">
+              <div class="flex items-center gap-1.5">
+                <select id="selectStart" aria-label="Điểm xuất phát"
+                  class="w-full bg-white border border-stone-200 rounded-xl px-2.5 py-1.5 text-xs sm:text-sm font-medium text-stone-800 focus:outline-none focus:border-ussh-red truncate">
+                </select>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <select id="selectEnd" aria-label="Điểm đến"
+                  class="w-full bg-white border border-stone-200 rounded-xl px-2.5 py-1.5 text-xs sm:text-sm font-semibold text-ussh-red focus:outline-none focus:border-ussh-red truncate">
+                </select>
+              </div>
+            </div>
+
+            <!-- Nút đảo chiều A <-> B -->
+            <button id="btnSwapRoute" type="button" title="Đảo chiều điểm đi và điểm đến"
+              class="p-2 rounded-xl bg-white border border-stone-200 text-stone-600 hover:text-ussh-red hover:border-red-200 active:scale-95 transition shrink-0">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M7 16V4m0 0L3 8m4-4 4 4M17 8v12m0 0 4-4m-4 4-4-4" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tabs chuyển đổi nội dung bên dưới: Chỉ dẫn từng bước | Thông tin địa điểm | Danh sách & Ghim -->
+      <div class="flex border-b border-stone-200 px-3 bg-white shrink-0">
+        <button id="tabBtnRoute" type="button"
+          class="flex-1 py-2.5 text-xs font-bold border-b-2 border-ussh-red text-ussh-red transition">
+          🧭 Lộ trình (<span id="routeStepBadge">0</span>)
+        </button>
+        <button id="tabBtnDetail" type="button"
+          class="flex-1 py-2.5 text-xs font-semibold border-b-2 border-transparent text-stone-500 hover:text-stone-800 transition">
+          🏛️ Chi tiết &amp; Bí kíp
+        </button>
+        <button id="tabBtnDirectory" type="button"
+          class="flex-1 py-2.5 text-xs font-semibold border-b-2 border-transparent text-stone-500 hover:text-stone-800 transition">
+          📌 Danh mục (<span id="pinCountBadge">0</span>)
+        </button>
+      </div>
+
+      <!-- Nội dung cuộn của Sidebar -->
+      <div class="flex-1 overflow-y-auto p-3.5 sm:p-4 space-y-4">
+
+        <!-- TAB 1: CHỈ DẪN TỪNG BƯỚC (TURN-BY-TURN) -->
+        <div id="panelRoute" class="space-y-3">
+          <!-- Thẻ tổng quan quãng đường & thời gian -->
+          <div id="routeSummaryCard" class="rounded-2xl bg-gradient-to-r from-ussh-red to-ussh-crimson text-white p-3.5 shadow-md">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <p class="text-[11px] uppercase tracking-wider text-red-100 font-semibold">Lộ trình đi bộ tối ưu</p>
+                <h2 id="routeHeadline" class="font-bold text-sm sm:text-base mt-0.5 leading-snug">
+                  Cổng chính → Canteen Nhân Văn
+                </h2>
+              </div>
+              <div class="text-right shrink-0 bg-white/15 backdrop-blur-sm px-3 py-1.5 rounded-xl border border-white/20">
+                <div id="routeDuration" class="font-mono font-bold text-base sm:text-lg leading-none">~2 phút</div>
+                <div id="routeDistance" class="font-mono text-[11px] text-amber-200 mt-1">135 mét</div>
+              </div>
+            </div>
+            <div id="routeContextTip" class="mt-2.5 pt-2 border-t border-white/15 text-xs text-red-50 flex items-start gap-1.5">
+              <span class="shrink-0">💡</span>
+              <span>Đi theo trục chính phía Tây rồi rẽ trái tại góc Nhà D để vào thẳng sân trung tâm.</span>
+            </div>
+          </div>
+
+          <!-- Danh sách từng bước rẽ -->
+          <div id="turnByTurnList" class="space-y-2"></div>
+        </div>
+
+        <!-- TAB 2: CHI TIẾT TÒA NHÀ & BÍ KÍP KHÓA TRÊN -->
+        <div id="panelDetail" class="hidden space-y-3.5">
+          <!-- Nội dung được render động bằng JS -->
+        </div>
+
+        <!-- TAB 3: DANH MỤC KHU VỰC & GHIM CÁ NHÂN -->
+        <div id="panelDirectory" class="hidden space-y-4">
+          <!-- Khu vực ghim cá nhân -->
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <h3 class="text-xs font-bold uppercase tracking-wider text-ussh-red">Ghim chú thích của tôi</h3>
+              <button id="btnAddPinFromTab" type="button" class="text-xs font-semibold text-ussh-red hover:underline">
+                + Thêm ghim trên bản đồ
+              </button>
+            </div>
+            <div id="customPinsList" class="space-y-2"></div>
+          </div>
+
+          <!-- Danh sách tất cả tòa nhà -->
+          <div>
+            <h3 class="text-xs font-bold uppercase tracking-wider text-stone-500 mb-2">Toàn bộ khuôn viên USSH</h3>
+            <div id="allLocationsList" class="space-y-2"></div>
+          </div>
+        </div>
+
+      </div>
+    </aside>
+
+    <!-- ==================== VÙNG BẢN ĐỒ TƯƠNG TÁC 2.5D ==================== -->
+    <main id="mapViewport" class="flex-1 relative campus-grid-bg overflow-hidden order-1 lg:order-2 cursor-grab active:cursor-grabbing">
+
+      <!-- Dải lọc lớp bản đồ nổi phía trên bản đồ -->
+      <div class="absolute top-3 left-3 right-3 z-10 flex items-center justify-between gap-2 pointer-events-none">
+        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pointer-events-auto bg-white/90 backdrop-blur-md p-1.5 rounded-2xl border border-stone-200/90 shadow-sm">
+          <button type="button" data-layer="all"
+            class="layer-btn active px-3 py-1.5 rounded-xl text-xs font-bold bg-ussh-red text-white shadow-sm transition">
+            Tất cả
+          </button>
+          <button type="button" data-layer="academic"
+            class="layer-btn px-3 py-1.5 rounded-xl text-xs font-semibold text-stone-700 hover:bg-amber-50 transition flex items-center gap-1.5">
+            <span class="w-2.5 h-2.5 rounded-sm bg-ussh-gold border border-ussh-goldDark"></span>
+            Khu nhà học
+          </button>
+          <button type="button" data-layer="service"
+            class="layer-btn px-3 py-1.5 rounded-xl text-xs font-semibold text-stone-700 hover:bg-emerald-50 transition flex items-center gap-1.5">
+            <span class="w-2.5 h-2.5 rounded-sm bg-ussh-greenLight border border-ussh-green"></span>
+            Khu dịch vụ
+          </button>
+          <button type="button" data-layer="gate"
+            class="layer-btn px-3 py-1.5 rounded-xl text-xs font-semibold text-stone-700 hover:bg-blue-50 transition flex items-center gap-1.5">
+            <span class="w-2.5 h-2.5 rounded-sm bg-blue-800"></span>
+            Cổng &amp; Ngõ 336
+          </button>
+          <button type="button" data-layer="custom"
+            class="layer-btn px-3 py-1.5 rounded-xl text-xs font-semibold text-stone-700 hover:bg-purple-50 transition flex items-center gap-1.5">
+            <span class="w-2.5 h-2.5 rounded-full bg-purple-600"></span>
+            Ghim cá nhân
+          </button>
+        </div>
+
+        <!-- La bàn định hướng Bắc - Nam góc phải trên -->
+        <div class="hidden sm:flex items-center gap-2 bg-white/90 backdrop-blur-md px-3 py-1.5 rounded-2xl border border-stone-200/90 shadow-sm pointer-events-auto shrink-0">
+          <svg class="w-6 h-6 text-ussh-red" viewBox="0 0 32 32" fill="none">
+            <circle cx="16" cy="16" r="14" stroke="#E7E5E4" stroke-width="1.5"/>
+            <polygon points="16,4 19.5,16 16,14 12.5,16" fill="#A61C24"/>
+            <polygon points="16,28 19.5,16 16,18 12.5,16" fill="#A8A29E"/>
+            <circle cx="16" cy="16" r="2" fill="#18181B"/>
+          </svg>
+          <div class="text-[10px] leading-tight">
+            <div class="font-bold text-stone-800">HƯỚNG BẮC ↑</div>
+            <div class="text-stone-500">Mặt đường Nguyễn Trãi</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Banner thông báo khi đang bật chế độ Ghim điểm -->
+      <div id="pinModeBanner"
+        class="hidden absolute top-16 left-1/2 -translate-x-1/2 z-20 bg-stone-900/95 text-white px-4 py-2.5 rounded-2xl shadow-float flex items-center gap-3 border border-amber-400/50">
+        <span class="w-2.5 h-2.5 rounded-full bg-amber-400 animate-ping"></span>
+        <span class="text-xs sm:text-sm font-medium">Chạm vào vị trí bất kỳ trên sơ đồ trường để đặt ghim chú thích</span>
+        <button id="btnCancelPinMode" type="button" class="text-xs font-bold text-amber-300 hover:text-amber-200 underline">
+          Hủy
+        </button>
+      </div>
+
+      <!-- ==================== SVG BẢN ĐỒ 2.5D USSH 336 NGUYỄN TRÃI ==================== -->
+      <svg id="campusSvg" class="w-full h-full" viewBox="0 0 1100 760" preserveAspectRatio="xMidYMid meet">
+        <defs>
+          <!-- Đổ bóng kiến trúc mềm -->
+          <filter id="buildingShadow" x="-10%" y="-10%" width="125%" height="130%">
+            <feDropShadow dx="0" dy="6" stdDeviation="5" flood-color="#18181B" flood-opacity="0.14"/>
+          </filter>
+          <filter id="glowRoute" x="-20%" y="-20%" width="140%" height="140%">
+            <feGaussianBlur stdDeviation="4" result="blur"/>
+            <feMerge>
+              <feMergeNode in="blur"/>
+              <feMergeNode in="SourceGraphic"/>
+            </feMerge>
+          </filter>
+
+          <!-- Gradient cho Khu Nhà Học (Vàng nắng kiến trúc) -->
+          <linearGradient id="academicTopGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#FDE073"/>
+            <stop offset="100%" stop-color="#F3C13A"/>
+          </linearGradient>
+          <linearGradient id="academicSideGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#D99B26"/>
+            <stop offset="100%" stop-color="#B97E14"/>
+          </linearGradient>
+
+          <!-- Gradient cho Khu Dịch Vụ Canteen (Xanh lá sân trường) -->
+          <linearGradient id="serviceTopGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#A7E3B8"/>
+            <stop offset="100%" stop-color="#74C69D"/>
+          </linearGradient>
+          <linearGradient id="serviceSideGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#40916C"/>
+            <stop offset="100%" stop-color="#2D6A4F"/>
+          </linearGradient>
+
+          <!-- Gradient cho Cổng & Mũi tên chỉ dẫn -->
+          <linearGradient id="gateBlueGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#1D4E89"/>
+            <stop offset="100%" stop-color="#0B396E"/>
+          </linearGradient>
+
+          <!-- Pattern gạch lát sân trường -->
+          <pattern id="courtyardPaving" width="20" height="20" patternUnits="userSpaceOnUse">
+            <rect width="20" height="20" fill="#F4EFE6"/>
+            <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#E6DEC8" stroke-width="0.8"/>
+          </pattern>
+        </defs>
+
+        <!-- Nhóm biến đổi Pan & Zoom toàn bộ bản đồ -->
+        <g id="mapTransformGroup">
+
+          <!-- Khung viền đỏ son học thuật bao quanh toàn sơ đồ -->
+          <rect x="24" y="18" width="1052" height="724" rx="22" fill="#FFFFFF" stroke="#8B1E24" stroke-width="4" filter="url(#buildingShadow)"/>
+
+          <!-- Dải tiêu đề đỏ son trên cùng giống bản gốc -->
+          <path d="M 24 40 Q 24 18 46 18 L 1054 18 Q 1076 18 1076 40 L 1076 66 L 24 66 Z" fill="#8B1E24"/>
+          <text x="550" y="48" text-anchor="middle" fill="#FFFFFF" font-family="'Be Vietnam Pro', sans-serif" font-weight="800" font-size="18" letter-spacing="1.5">
+            — — — SƠ ĐỒ TRƯỜNG ĐẠI HỌC KHOA HỌC XÃ HỘI VÀ NHÂN VĂN - USSH — — —
+          </text>
+
+          <!-- Nền sân khuôn viên lát gạch ấm áp -->
+          <rect x="40" y="76" width="895" height="602" rx="14" fill="url(#courtyardPaving)"/>
+          <!-- Khu vực Ngõ 336 Nguyễn Trãi bên phải đường ranh giới -->
+          <rect x="945" y="76" width="115" height="602" rx="12" fill="#F1F5F9"/>
+
+          <!-- Đường ranh giới dọc giữa khuôn viên trường và Ngõ 336 Nguyễn Trãi -->
+          <line x1="940" y1="74" x2="940" y2="682" stroke="#1E3A8A" stroke-width="4" stroke-linecap="round"/>
+
+          <!-- Hệ thống đường đi bộ nội bộ (nền đường sáng) -->
+          <g id="walkwaysLayer" opacity="0.9">
+            <!-- Trục đại lộ Tây từ Cổng chính xuống -->
+            <rect x="166" y="100" width="38" height="535" rx="12" fill="#FFFFFF" stroke="#E2D9C8" stroke-width="1.2"/>
+            <!-- Hành lang Bắc (trên Nhà A) -->
+            <rect x="295" y="168" width="580" height="24" rx="10" fill="#FFFFFF" stroke="#E2D9C8" stroke-width="1.2"/>
+            <!-- Hành lang Đông (dọc bên phải các nhà A, A-B, B, B-C, C, H) -->
+            <rect x="842" y="168" width="26" height="425" rx="10" fill="#FFFFFF" stroke="#E2D9C8" stroke-width="1.2"/>
+            <!-- Trục ngang giữa Nhà B và Nhà C (qua sân Canteen) -->
+            <rect x="180" y="334" width="680" height="24" rx="10" fill="#FFFFFF" stroke="#E2D9C8" stroke-width="1.2"/>
+            <!-- Trục ngang giữa Nhà C và Nhà E / Cổng 2 -->
+            <rect x="180" y="484" width="840" height="24" rx="10" fill="#FFFFFF" stroke="#E2D9C8" stroke-width="1.2"/>
+            <!-- Lối vào cụm Nhà I & Nhà G -->
+            <rect x="110" y="598" width="340" height="24" rx="10" fill="#FFFFFF" stroke="#E2D9C8" stroke-width="1.2"/>
+          </g>
+
+          <!-- Cây xanh trang trí sân trường tăng sức sống -->
+          <g id="campusTrees" opacity="0.85">
+            <circle cx="315" cy="115" r="11" fill="#52B788"/><circle cx="312" cy="112" r="6" fill="#95D5B2"/>
+            <circle cx="550" cy="115" r="12" fill="#40916C"/><circle cx="547" cy="112" r="6" fill="#95D5B2"/>
+            <circle cx="805" cy="115" r="11" fill="#52B788"/><circle cx="802" cy="112" r="6" fill="#95D5B2"/>
+            <circle cx="485" cy="365" r="10" fill="#52B788"/><circle cx="482" cy="362" r="5" fill="#B7E4C7"/>
+            <circle cx="675" cy="365" r="10" fill="#52B788"/><circle cx="672" cy="362" r="5" fill="#B7E4C7"/>
+            <circle cx="305" cy="555" r="11" fill="#40916C"/><circle cx="302" cy="552" r="5" fill="#95D5B2"/>
+            <circle cx="715" cy="560" r="11" fill="#52B788"/><circle cx="712" cy="557" r="6" fill="#95D5B2"/>
+          </g>
+
+          <!-- ==================== CỔNG & MŨI TÊN CHỈ HƯỚNG ==================== -->
+          <!-- 1. CỔNG CHÍNH 336 NGUYỄN TRÃI (Mũi tên xanh lớn phía Tây) -->
+          <g id="loc_gate_main" class="building-group" data-loc-id="gate_main" data-category="gate" filter="url(#buildingShadow)">
+            <path d="M 145 84 L 225 84 L 225 275 L 252 275 L 185 385 L 118 275 L 145 275 Z"
+              fill="url(#gateBlueGrad)" stroke="#FFFFFF" stroke-width="2.5" stroke-linejoin="round"/>
+            <text x="180" y="195" text-anchor="middle" fill="#FFFFFF" font-weight="800" font-size="14" transform="rotate(-90 180 195)" letter-spacing="0.8">
+              CỔNG CHÍNH
+            </text>
+            <text x="202" y="195" text-anchor="middle" fill="#FDE073" font-weight="700" font-size="13" transform="rotate(-90 202 195)" letter-spacing="0.6">
+              336 NGUYỄN TRÃI
+            </text>
+          </g>
+
+          <!-- Mũi tên rẽ phải vào sân giữa Nhà B và Nhà D (đúng theo sơ đồ gốc) -->
+          <g pointer-events="none">
+            <path d="M 332 316 L 332 342 L 392 342 L 392 334 L 408 346 L 392 358 L 392 350 L 324 350 L 324 316 Z"
+              fill="#0B396E" stroke="#FFFFFF" stroke-width="1"/>
+          </g>
+
+          <!-- 2. NGÕ 336 NGUYỄN TRÃI (Mũi tên xanh lớn bên phải đường ranh giới) -->
+          <g id="loc_alley_336" class="building-group" data-loc-id="alley_336" data-category="gate" filter="url(#buildingShadow)">
+            <path d="M 974 84 L 1038 84 L 1038 275 L 1056 275 L 1006 365 L 956 275 L 974 275 Z"
+              fill="url(#gateBlueGrad)" stroke="#FFFFFF" stroke-width="2.5" stroke-linejoin="round"/>
+            <text x="1011" y="198" text-anchor="middle" fill="#FFFFFF" font-weight="800" font-size="14" transform="rotate(-90 1011 198)" letter-spacing="0.8">
+              NGÕ 336 NGUYỄN TRÃI
+            </text>
+          </g>
+
+          <!-- 3. CỔNG SỐ 2 (Mũi tên xanh nằm ngang dẫn từ Ngõ 336 vào giữa Nhà C và Nhà H) -->
+          <g id="loc_gate_2" class="building-group" data-loc-id="gate_2" data-category="gate" filter="url(#buildingShadow)">
+            <path d="M 1054 479 L 1054 511 L 912 511 L 912 524 L 876 495 L 912 466 L 912 479 Z"
+              fill="url(#gateBlueGrad)" stroke="#FFFFFF" stroke-width="2.2" stroke-linejoin="round"/>
+            <text x="978" y="500" text-anchor="middle" fill="#FFFFFF" font-weight="800" font-size="13" letter-spacing="0.6">
+              CỔNG SỐ 2
+            </text>
+          </g>
+
+          <!-- ==================== CÁC TÒA NHÀ HỌC & KHU DỊCH VỤ (2.5D) ==================== -->
+
+          <!-- NHÀ A (Khối ngang dài trên cùng) -->
+          <g id="loc_node_a" class="building-group" data-loc-id="node_a" data-category="academic" filter="url(#buildingShadow)">
+            <!-- Mặt đứng 3D -->
+            <rect x="365" y="142" width="465" height="12" rx="3" fill="url(#academicSideGrad)"/>
+            <!-- Mặt mái chính -->
+            <rect class="building-top" x="365" y="96" width="465" height="48" rx="6" fill="url(#academicTopGrad)" stroke="#D99B26" stroke-width="2"/>
+            <text x="597" y="126" text-anchor="middle" fill="#18181B" font-weight="800" font-size="17" letter-spacing="0.8">NHÀ A</text>
+          </g>
+
+          <!-- NHÀ A-B (Khối nối nằm phía Đông giữa Nhà A và Nhà B) -->
+          <g id="loc_node_ab" class="building-group" data-loc-id="node_ab" data-category="academic" filter="url(#buildingShadow)">
+            <rect x="712" y="212" width="118" height="11" rx="3" fill="url(#academicSideGrad)"/>
+            <rect class="building-top" x="712" y="160" width="118" height="54" rx="6" fill="url(#academicTopGrad)" stroke="#D99B26" stroke-width="2"/>
+            <text x="771" y="193" text-anchor="middle" fill="#18181B" font-weight="800" font-size="15.5" letter-spacing="0.5">NHÀ A-B</text>
+          </g>
+
+          <!-- NHÀ B (Khối ngang dài) -->
+          <g id="loc_node_b" class="building-group" data-loc-id="node_b" data-category="academic" filter="url(#buildingShadow)">
+            <rect x="365" y="278" width="465" height="12" rx="3" fill="url(#academicSideGrad)"/>
+            <rect class="building-top" x="365" y="232" width="465" height="48" rx="6" fill="url(#academicTopGrad)" stroke="#D99B26" stroke-width="2"/>
+            <text x="597" y="262" text-anchor="middle" fill="#18181B" font-weight="800" font-size="17" letter-spacing="0.8">NHÀ B</text>
+          </g>
+
+          <!-- NHÀ D (Khối nhỏ phía Tây sân giữa) -->
+          <g id="loc_node_d" class="building-group" data-loc-id="node_d" data-category="academic" filter="url(#buildingShadow)">
+            <rect x="365" y="405" width="92" height="10" rx="3" fill="url(#academicSideGrad)"/>
+            <rect class="building-top" x="365" y="365" width="92" height="42" rx="6" fill="url(#academicTopGrad)" stroke="#D99B26" stroke-width="2"/>
+            <text x="411" y="391" text-anchor="middle" fill="#18181B" font-weight="800" font-size="14.5">NHÀ D</text>
+          </g>
+
+          <!-- CANTEEN (Khu dịch vụ màu xanh lá nằm giữa sân) -->
+          <g id="loc_node_canteen" class="building-group" data-loc-id="node_canteen" data-category="service" filter="url(#buildingShadow)">
+            <rect x="512" y="398" width="132" height="11" rx="3" fill="url(#serviceSideGrad)"/>
+            <rect class="building-top" x="512" y="346" width="132" height="54" rx="7" fill="url(#serviceTopGrad)" stroke="#40916C" stroke-width="2.2"/>
+            <text x="578" y="378" text-anchor="middle" fill="#064E3B" font-weight="800" font-size="15.5" letter-spacing="0.6">CANTEEN</text>
+          </g>
+
+          <!-- NHÀ B-C (Khối nối nằm phía Đông giữa Nhà B và Nhà C) -->
+          <g id="loc_node_bc" class="building-group" data-loc-id="node_bc" data-category="academic" filter="url(#buildingShadow)">
+            <rect x="712" y="384" width="118" height="11" rx="3" fill="url(#academicSideGrad)"/>
+            <rect class="building-top" x="712" y="332" width="118" height="54" rx="6" fill="url(#academicTopGrad)" stroke="#D99B26" stroke-width="2"/>
+            <text x="771" y="365" text-anchor="middle" fill="#18181B" font-weight="800" font-size="15.5" letter-spacing="0.5">NHÀ B-C</text>
+          </g>
+
+          <!-- NHÀ C (Khối ngang dài phía dưới sân Canteen) -->
+          <g id="loc_node_c" class="building-group" data-loc-id="node_c" data-category="academic" filter="url(#buildingShadow)">
+            <rect x="365" y="468" width="465" height="12" rx="3" fill="url(#academicSideGrad)"/>
+            <rect class="building-top" x="365" y="424" width="465" height="46" rx="6" fill="url(#academicTopGrad)" stroke="#D99B26" stroke-width="2"/>
+            <text x="597" y="453" text-anchor="middle" fill="#18181B" font-weight="800" font-size="17" letter-spacing="0.8">NHÀ C</text>
+          </g>
+
+          <!-- NHÀ E (Khối trung tâm phía Nam) -->
+          <g id="loc_node_e" class="building-group" data-loc-id="node_e" data-category="academic" filter="url(#buildingShadow)">
+            <rect x="365" y="576" width="305" height="12" rx="3" fill="url(#academicSideGrad)"/>
+            <rect class="building-top" x="365" y="522" width="305" height="56" rx="6" fill="url(#academicTopGrad)" stroke="#D99B26" stroke-width="2"/>
+            <text x="517" y="556" text-anchor="middle" fill="#18181B" font-weight="800" font-size="17" letter-spacing="0.8">NHÀ E</text>
+          </g>
+
+          <!-- NHÀ H (Góc Đông Nam, bên dưới Cổng số 2) -->
+          <g id="loc_node_h" class="building-group" data-loc-id="node_h" data-category="academic" filter="url(#buildingShadow)">
+            <rect x="726" y="636" width="104" height="12" rx="3" fill="url(#academicSideGrad)"/>
+            <rect class="building-top" x="726" y="522" width="104" height="116" rx="6" fill="url(#academicTopGrad)" stroke="#D99B26" stroke-width="2"/>
+            <text x="778" y="586" text-anchor="middle" fill="#18181B" font-weight="800" font-size="16.5" letter-spacing="0.6">NHÀ H</text>
+          </g>
+
+          <!-- NHÀ I (Góc Tây Nam ngoài cùng bên trái) -->
+          <g id="loc_node_i" class="building-group" data-loc-id="node_i" data-category="academic" filter="url(#buildingShadow)">
+            <rect x="64" y="654" width="90" height="12" rx="3" fill="url(#academicSideGrad)"/>
+            <rect class="building-top" x="64" y="510" width="90" height="146" rx="6" fill="url(#academicTopGrad)" stroke="#D99B26" stroke-width="2"/>
+            <text x="109" y="589" text-anchor="middle" fill="#18181B" font-weight="800" font-size="16.5" letter-spacing="0.6">NHÀ I</text>
+          </g>
+
+          <!-- NHÀ G (Khối chữ L lớn ôm sát bên phải Nhà I và kéo dài phía dưới Nhà E) -->
+          <g id="loc_node_g" class="building-group" data-loc-id="node_g" data-category="academic" filter="url(#buildingShadow)">
+            <!-- Mặt đứng 3D cạnh dưới -->
+            <rect x="156" y="654" width="478" height="12" rx="3" fill="url(#academicSideGrad)"/>
+            <!-- Hình khối chữ L liền mạch -->
+            <path class="building-top"
+              d="M 156 510 L 242 510 L 242 598 L 634 598 L 634 656 L 156 656 Z"
+              fill="url(#academicTopGrad)" stroke="#D99B26" stroke-width="2" stroke-linejoin="round"/>
+            <text x="395" y="633" text-anchor="middle" fill="#18181B" font-weight="800" font-size="17" letter-spacing="0.8">NHÀ G</text>
+          </g>
+
+          <!-- ==================== LỚP VẼ TUYẾN ĐƯỜNG DẪN ĐƯỜNG ==================== -->
+          <g id="routeOverlayLayer" pointer-events="none">
+            <!-- Đường nền viền trắng -->
+            <polyline id="routePolylineHalo" fill="none" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" opacity="0.92"/>
+            <!-- Đường nền đỏ đậm -->
+            <polyline id="routePolylineBase" fill="none" stroke="#8B1E24" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" filter="url(#glowRoute)"/>
+            <!-- Đường nét đứt vàng chuyển động chỉ hướng -->
+            <polyline id="routePolylineAnim" class="route-animated-path" fill="none" stroke="#FDE073" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+
+            <!-- Nhóm các nút ngã rẽ trung gian -->
+            <g id="routeTurnNodes"></g>
+
+            <!-- Điểm xuất phát (Xanh dương) -->
+            <g id="markerStart">
+              <circle class="pulse-ring" cx="0" cy="0" r="12" fill="#2563EB"/>
+              <circle cx="0" cy="0" r="8" fill="#1D4E89" stroke="#FFFFFF" stroke-width="2.5"/>
+              <circle cx="0" cy="0" r="3" fill="#FFFFFF"/>
+            </g>
+
+            <!-- Điểm đích (Đỏ son Nhân Văn) -->
+            <g id="markerEnd">
+              <circle class="pulse-ring" cx="0" cy="0" r="15" fill="#A61C24"/>
+              <path d="M 0 -26 C -9 -26 -15 -19 -15 -11 C -15 -2 0 10 0 10 C 0 10 15 -2 15 -11 C 15 -19 9 -26 0 -26 Z"
+                fill="#A61C24" stroke="#FFFFFF" stroke-width="2.2"/>
+              <circle cx="0" cy="-12" r="5" fill="#FDE073"/>
+            </g>
+          </g>
+
+          <!-- ==================== LỚP GHIM CHÚ THÍCH CÁ NHÂN CỦA SINH VIÊN ==================== -->
+          <g id="customPinsLayer"></g>
+
+          <!-- ==================== CHÚ GIẢI DƯỚI CÙNG GIỐNG SƠ ĐỒ GỐC ==================== -->
+          <g id="mapLegendFooter" transform="translate(305, 688)">
+            <rect x="0" y="0" width="490" height="40" rx="12" fill="#FFFFFF" stroke="#8B1E24" stroke-width="1.5"/>
+            <!-- Mục Khu nhà học -->
+            <rect x="28" y="10" width="34" height="20" rx="4" fill="#F5C84C" stroke="#D99B26" stroke-width="1.5"/>
+            <text x="72" y="25" fill="#8B1E24" font-weight="800" font-size="13" letter-spacing="0.5">KHU NHÀ HỌC</text>
+
+            <!-- Mục Khu dịch vụ -->
+            <rect x="255" y="10" width="34" height="20" rx="4" fill="#8ED8A4" stroke="#40916C" stroke-width="1.5"/>
+            <text x="299" y="25" fill="#2D6A4F" font-weight="800" font-size="13" letter-spacing="0.5">KHU DỊCH VỤ</text>
+          </g>
+
+        </g>
+      </svg>
+
+      <!-- Bộ nút điều khiển Zoom & Reset góc nhìn (Góc phải dưới) -->
+      <div class="absolute bottom-4 right-4 z-10 flex flex-col gap-2">
+        <button id="btnZoomIn" type="button" title="Phóng to bản đồ"
+          class="w-11 h-11 rounded-2xl bg-white/95 backdrop-blur-md border border-stone-200 shadow-card text-stone-800 hover:text-ussh-red hover:border-red-200 flex items-center justify-center active:scale-95 transition">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+            <path d="M12 5v14M5 12h14" stroke-linecap="round"/>
+          </svg>
+        </button>
+        <button id="btnZoomOut" type="button" title="Thu nhỏ bản đồ"
+          class="w-11 h-11 rounded-2xl bg-white/95 backdrop-blur-md border border-stone-200 shadow-card text-stone-800 hover:text-ussh-red hover:border-red-200 flex items-center justify-center active:scale-95 transition">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+            <path d="M5 12h14" stroke-linecap="round"/>
+          </svg>
+        </button>
+        <button id="btnResetView" type="button" title="Đặt lại toàn cảnh sân trường"
+          class="w-11 h-11 rounded-2xl bg-ussh-red text-white shadow-card hover:bg-ussh-crimson flex items-center justify-center active:scale-95 transition">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M3 3v5h5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Gợi ý thao tác nhanh ở góc trái dưới bản đồ -->
+      <div class="hidden sm:flex items-center gap-2 absolute bottom-4 left-4 z-10 bg-white/85 backdrop-blur-md px-3 py-1.5 rounded-xl border border-stone-200/80 text-[11px] text-stone-600 pointer-events-none">
+        <span>🖱️ Kéo để di chuyển · Cuộn để phóng to · Bấm vào tòa nhà để xem bí kíp</span>
+      </div>
+    </main>
+  </div>
+
+  <!-- ==================== MODAL: CHỌN VỊ TRÍ ĐỨNG HIỆN TẠI (CHECK-IN) ==================== -->
+  <div id="checkinModal" class="hidden fixed inset-0 z-50 bg-stone-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-5 shadow-float border border-stone-200 space-y-4">
+      <div class="flex items-start justify-between gap-2">
+        <div>
+          <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-red-50 text-ussh-red mb-1">
+            Định vị điểm mốc (Landmark Check-in)
+          </span>
+          <h3 class="font-serif font-bold text-lg text-stone-900">Bạn đang đứng gần đâu?</h3>
+          <p class="text-xs text-stone-500 mt-0.5">
+            GPS giữa các dãy nhà cao tầng thường bị lệch. Chọn mốc thực tế gần bạn nhất để dẫn đường chính xác tuyệt đối:
+          </p>
+        </div>
+        <button id="btnCloseCheckin" type="button" class="p-1.5 rounded-xl text-stone-400 hover:bg-stone-100 hover:text-stone-700">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 6 6 18M6 6l12 12" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+
+      <div id="checkinOptionsGrid" class="grid grid-cols-2 gap-2"></div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: TẠO GHIM CHÚ THÍCH CÁ NHÂN ==================== -->
+  <div id="customPinModal" class="hidden fixed inset-0 z-50 bg-stone-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <form id="customPinForm" class="bg-white rounded-3xl max-w-md w-full p-5 shadow-float border border-stone-200 space-y-4">
+      <div class="flex items-start justify-between gap-2">
+        <div>
+          <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-purple-50 text-purple-800 mb-1">
+            Ghim chú thích sinh viên
+          </span>
+          <h3 class="font-serif font-bold text-lg text-stone-900">Lưu điểm đánh dấu mới</h3>
+        </div>
+        <button id="btnClosePinModal" type="button" class="p-1.5 rounded-xl text-stone-400 hover:bg-stone-100 hover:text-stone-700">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 6 6 18M6 6l12 12" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="space-y-3">
+        <div>
+          <label class="block text-xs font-bold text-stone-700 mb-1">Tên điểm ghim *</label>
+          <input id="pinTitleInput" type="text" required maxlength="45"
+            placeholder="VD: P.304 Nhà B - Triết học Mác-Lênin"
+            class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm focus:outline-none focus:border-ussh-red select-text" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-stone-700 mb-1">Phân loại</label>
+          <div class="grid grid-cols-3 gap-2">
+            <label class="cursor-pointer">
+              <input type="radio" name="pinType" value="class" checked class="peer sr-only" />
+              <div class="text-center py-2 px-2 rounded-xl border border-stone-200 peer-checked:border-purple-600 peer-checked:bg-purple-50 text-xs font-semibold">
+                📚 Lớp học
+              </div>
+            </label>
+            <label class="cursor-pointer">
+              <input type="radio" name="pinType" value="meetup" class="peer sr-only" />
+              <div class="text-center py-2 px-2 rounded-xl border border-stone-200 peer-checked:border-purple-600 peer-checked:bg-purple-50 text-xs font-semibold">
+                🤝 Điểm hẹn
+              </div>
+            </label>
+            <label class="cursor-pointer">
+              <input type="radio" name="pinType" value="utility" class="peer sr-only" />
+              <div class="text-center py-2 px-2 rounded-xl border border-stone-200 peer-checked:border-purple-600 peer-checked:bg-purple-50 text-xs font-semibold">
+                ☕ Tiện ích
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-stone-700 mb-1">Ghi chú chi tiết (tầng, cầu thang, lưu ý)</label>
+          <textarea id="pinNoteInput" rows="2" maxlength="140"
+            placeholder="VD: Đi cầu thang giữa lên tầng 3, rẽ trái phòng thứ hai..."
+            class="w-full px-3.5 py-2 rounded-xl border border-stone-300 text-sm focus:outline-none focus:border-ussh-red select-text"></textarea>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-end gap-2 pt-1">
+        <button id="btnCancelPinForm" type="button" class="px-4 py-2 rounded-xl text-xs font-semibold text-stone-600 hover:bg-stone-100">
+          Hủy bỏ
+        </button>
+        <button type="submit" class="px-4 py-2.5 rounded-xl text-xs font-bold bg-ussh-red text-white hover:bg-ussh-crimson shadow-sm">
+          Lưu ghim &amp; Hiển thị
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <!-- ==================== TOAST THÔNG BÁO NHẸ NHÀNG ==================== -->
+  <div id="toastNotification"
+    class="pointer-events-none fixed bottom-20 lg:bottom-6 left-1/2 -translate-x-1/2 z-50 opacity-0 translate-y-3 transition-all duration-300 bg-stone-900/95 text-white px-4 py-2.5 rounded-2xl shadow-float text-xs sm:text-sm font-medium flex items-center gap-2 border border-white/10">
+    <span id="toastIcon">✨</span>
+    <span id="toastMessage">Đã cập nhật lộ trình</span>
+  </div>
+
+  <!-- ==================== JAVASCRIPT: DỮ LIỆU KHUÔN VIÊN, DIJKSTRA & TƯƠNG TÁC ==================== -->
+  <script>
+    /**
+     * 1. DỮ LIỆU CHI TIẾT CÁC TÒA NHÀ, CỔNG VÀ KHU DỊCH VỤ USSH (336 NGUYỄN TRÃI)
+     * Bao gồm tọa độ nút định tuyến, từ khóa tìm kiếm theo nhu cầu, tiện ích,
+     * minh họa kiến trúc SVG riêng biệt và "Bí kíp khóa trên".
+     */
+    const CAMPUS_LOCATIONS = {
+      gate_main: {
+        id: 'gate_main',
+        name: 'Cổng chính 336 Nguyễn Trãi',
+        shortName: 'Cổng chính 336',
+        category: 'gate',
+        categoryLabel: 'Cổng & Lối đi chính',
+        tag: 'Lối vào mặt đường Nguyễn Trãi',
+        x: 185,
+        y: 230,
+        keywords: ['cổng chính', '336 nguyễn trãi', 'mặt đường', 'bắt đầu', 'xe buýt', 'bus', 'vào trường'],
+        summary: 'Cửa ngõ chính của Trường ĐHKHXH&NV nằm trực diện mặt đường Nguyễn Trãi, nối thẳng vào trục đại lộ lớn phía Tây khuôn viên.',
+        floors: [
+          { floor: 'Điểm giao thông', desc: 'Tiếp giáp trạm xe buýt 336 Nguyễn Trãi (các tuyến 01, 02, 19, 21A, 27...).' },
+          { floor: 'Hướng di chuyển', desc: 'Đi thẳng vào trục Tây để tới Nhà A, Nhà B, Nhà C, cụm Nhà I–G hoặc rẽ trái vào sân Canteen.' }
+        ],
+        amenities: ['Trạm xe buýt ngay trước cổng', 'Bảo vệ trực 24/7', 'Lối đi rộng rãi'],
+        insiderTip: 'Vào khung giờ cao điểm 6h45–7h15 sáng, cổng chính rất đông sinh viên qua đường. Nếu đi xe máy từ hướng Ngã Tư Sở hoặc đi bộ từ ngõ trong, bạn có thể cân nhắc lối tắt Cổng số 2 ở Ngõ 336 Nguyễn Trãi.',
+        illustrationType: 'gate_main'
+      },
+      alley_336: {
+        id: 'alley_336',
+        name: 'Ngõ 336 Nguyễn Trãi',
+        shortName: 'Ngõ 336 Nguyễn Trãi',
+        category: 'gate',
+        categoryLabel: 'Trục ngõ phía Đông',
+        tag: 'Tuyến đường dẫn vào Cổng số 2',
+        x: 1006,
+        y: 255,
+        keywords: ['ngõ 336', 'đường tắt', 'phía đông', 'quán ăn', 'trà đá', 'photocopy'],
+        summary: 'Con ngõ chạy dọc ranh giới phía Đông của trường, tập trung nhiều hàng quán sinh viên, tiệm photocopy và dẫn thẳng tới Cổng số 2.',
+        floors: [
+          { floor: 'Tiện ích dọc ngõ', desc: 'Tập trung nhiều quán bún phở, trà chanh, cửa hàng in ấn tài liệu giáo trình giá sinh viên.' },
+          { floor: 'Kết nối khuôn viên', desc: 'Đi dọc ngõ khoảng 120m từ đầu đường Nguyễn Trãi sẽ thấy lối rẽ phải vào Cổng số 2.' }
+        ],
+        amenities: ['Nhiều quán ăn sáng/trưa', 'Tiệm photocopy tài liệu', 'Lối đi tắt vào khu Đông'],
+        insiderTip: 'Khi cần in gấp tiểu luận hoặc tìm đồ ăn nhanh giữa các ca học ở Nhà C, Nhà H, đi ra qua Cổng số 2 ra Ngõ 336 nhanh hơn gấp đôi so với vòng ra Cổng chính.',
+        illustrationType: 'alley'
+      },
+      gate_2: {
+        id: 'gate_2',
+        name: 'Cổng số 2 (Ngõ 336 Nguyễn Trãi)',
+        shortName: 'Cổng số 2',
+        category: 'gate',
+        categoryLabel: 'Cổng phụ phía Đông',
+        tag: 'Lối tắt vàng vào Nhà C, H, B-C',
+        x: 930,
+        y: 495,
+        keywords: ['cổng số 2', 'cổng 2', 'cổng phụ', 'đi tắt', 'ngõ 336', 'nhà h', 'nhà c'],
+        summary: 'Cổng nối trực tiếp từ Ngõ 336 Nguyễn Trãi vào hành lang giữa Nhà C và Nhà H ở phía Đông khuôn viên.',
+        floors: [
+          { floor: 'Vị trí tiếp giáp', desc: 'Nằm ngay khe giữa đầu Đông Nhà C (phía Bắc cổng) và Nhà H (phía Nam cổng).' },
+          { floor: 'Tầm phủ thuận tiện', desc: 'Tiếp cận cực nhanh Nhà H, Nhà C, Nhà B-C, Nhà A-B và Nhà E.' }
+        ],
+        amenities: ['Đường tắt tiết kiệm 3–4 phút', 'Gần khu photocopy Ngõ 336'],
+        insiderTip: 'Bí kíp khóa trên: Nếu lớp học của bạn ở Nhà H, Nhà C hoặc khối nối A-B / B-C, đi từ Ngõ 336 vào Cổng số 2 sẽ rút ngắn một nửa quãng đường so với đi từ Cổng chính!',
+        illustrationType: 'gate_2'
+      },
+      node_a: {
+        id: 'node_a',
+        name: 'Nhà A — Khu Hành Chính & Ban Giám Hiệu',
+        shortName: 'Nhà A',
+        category: 'academic',
+        categoryLabel: 'Khu nhà học & Hành chính',
+        tag: 'Trung tâm thủ tục sinh viên',
+        x: 597,
+        y: 120,
+        keywords: ['nhà a', 'nộp hồ sơ', 'nhập học', 'phòng đào tạo', 'công tác sinh viên', 'ctsv', 'xác nhận sinh viên', 'thẻ sinh viên', 'hành chính'],
+        summary: 'Tòa nhà nằm ở vị trí trang trọng phía Bắc khuôn viên, là đầu mối giải quyết hầu hết các thủ tục hành chính, đào tạo và công tác sinh viên.',
+        floors: [
+          { floor: 'Tầng 1', desc: 'Phòng Công tác Sinh viên (xin giấy xác nhận, chế độ chính sách, học bổng) & Bộ phận một cửa.' },
+          { floor: 'Tầng 2 – 3', desc: 'Phòng Đào tạo (đăng ký tín chỉ, bảng điểm), Phòng Kế hoạch - Tài chính (học phí).' },
+          { floor: 'Tầng trên', desc: 'Văn phòng Đảng ủy, Ban Giám hiệu và các phòng họp giao ban.' }
+        ],
+        amenities: ['Bảng tin thông báo chính thức', 'Wifi USSH-Student', 'Hành lang thoáng mát'],
+        insiderTip: 'Tân sinh viên cần làm thẻ sinh viên, xin giấy vay vốn ngân hàng hay hỏi về lịch đăng ký tín chỉ đều tìm tới tầng 1 & tầng 2 Nhà A. Nên đi đầu giờ sáng (8h00) hoặc đầu giờ chiều (14h00) để tránh xếp hàng dài.',
+        illustrationType: 'building_admin'
+      },
+      node_ab: {
+        id: 'node_ab',
+        name: 'Nhà A-B — Khối Nối Phía Đông',
+        shortName: 'Nhà A-B',
+        category: 'academic',
+        categoryLabel: 'Khu nhà học',
+        tag: 'Khối nhà nối giữa Nhà A và Nhà B',
+        x: 771,
+        y: 187,
+        keywords: ['nhà a-b', 'nhà ab', 'khối nối', 'văn phòng khoa', 'giảng đường'],
+        summary: 'Khối nhà học nằm gọn ở phía Đông, đóng vai trò cầu nối không gian giữa dãy Nhà A (phía Bắc) và dãy Nhà B (phía Nam).',
+        floors: [
+          { floor: 'Các tầng học', desc: 'Phòng học chuyên ngành quy mô vừa, phòng seminar và văn phòng một số bộ môn.' },
+          { floor: 'Lối tiếp cận', desc: 'Đi dọc hành lang phía Đông vượt qua đầu Nhà B hoặc đi vòng từ sảnh Nhà A.' }
+        ],
+        amenities: ['Không gian yên tĩnh', 'Điều hòa phòng học', 'Gần hành lang Đông'],
+        insiderTip: 'Cảnh báo nhầm lẫn kinh điển: Trên thời khóa biểu ghi "P.201 A-B" nghĩa là ở khối nhà nhỏ nằm lệch về phía Đông giữa Nhà A và Nhà B, KHÔNG phải nằm bên trong dãy dài Nhà A hay Nhà B!',
+        illustrationType: 'building_connector'
+      },
+      node_b: {
+        id: 'node_b',
+        name: 'Nhà B — Giảng Đường Trung Tâm',
+        shortName: 'Nhà B',
+        category: 'academic',
+        categoryLabel: 'Khu nhà học',
+        tag: 'Dãy giảng đường chính giữa trường',
+        x: 597,
+        y: 256,
+        keywords: ['nhà b', 'giảng đường b', 'p.201 b', 'p.304 b', 'học chuyên ngành', 'canteen'],
+        summary: 'Dãy nhà học ngang dài nằm ở vị trí trung tâm, mặt Bắc hướng về Nhà A và mặt Nam nhìn thẳng xuống sân Canteen.',
+        floors: [
+          { floor: 'Tầng 1', desc: 'Các phòng chức năng, phòng hội thảo và lối thông ra sân trung tâm.' },
+          { floor: 'Tầng 2 – 4', desc: 'Hệ thống phòng học lý thuyết và chuyên ngành của nhiều khoa đào tạo.' }
+        ],
+        amenities: ['Ngay sát Canteen', 'Cầu thang hai đầu Đông - Tây', 'Wifi ổn định'],
+        insiderTip: 'Nhà B có 2 cầu thang bộ ở hai đầu Đông và Tây. Nếu phòng học của bạn có số lẻ nhỏ (VD: P.201, P.302) hãy lên cầu thang đầu Tây (gần Cổng chính); số lớn hơn hãy đi cầu thang đầu Đông (gần Nhà A-B).',
+        illustrationType: 'building_classic'
+      },
+      node_d: {
+        id: 'node_d',
+        name: 'Nhà D — Khối Giảng Đường Phía Tây Sân Giữa',
+        shortName: 'Nhà D',
+        category: 'academic',
+        categoryLabel: 'Khu nhà học',
+        tag: 'Điểm mốc rẽ vào Canteen',
+        x: 411,
+        y: 386,
+        keywords: ['nhà d', 'sân giữa', 'gần canteen', 'giảng đường d'],
+        summary: 'Tòa nhà quy mô gọn nằm ở góc Tây Nam của khoảng sân trung tâm, kẹp giữa dãy Nhà B, Nhà C và nằm ngay bên trái Canteen.',
+        floors: [
+          { floor: 'Các tầng', desc: 'Phòng học nhóm, phòng thực hành kỹ năng và không gian sinh hoạt học thuật.' }
+        ],
+        amenities: ['Sát cạnh Canteen', 'Dễ tìm ngay từ trục Cổng chính'],
+        insiderTip: 'Nhà D là "cột mốc vàng" để nhận biết lối rẽ từ trục đường Cổng chính vào khu vực Canteen và Nhà B-C (ngay vị trí mũi tên rẽ phải trên sơ đồ).',
+        illustrationType: 'building_compact'
+      },
+      node_canteen: {
+        id: 'node_canteen',
+        name: 'Canteen Nhân Văn — Khu Dịch Vụ Trung Tâm',
+        shortName: 'Canteen',
+        category: 'service',
+        categoryLabel: 'Khu dịch vụ & Ẩm thực',
+        tag: 'Trái tim ẩm thực & nghỉ trưa',
+        x: 578,
+        y: 373,
+        keywords: ['canteen', 'căng tin', 'ăn trưa', 'ăn sáng', 'cà phê', 'trà sữa', 'nghỉ trưa', 'uống nước', 'dịch vụ'],
+        summary: 'Khu dịch vụ duy nhất được tô xanh lá trên sơ đồ, nằm trọn giữa khoảng sân thoáng đãng bao quanh bởi Nhà B, Nhà D, Nhà B-C và Nhà C.',
+        floors: [
+          { floor: 'Khu vực phục vụ', desc: 'Cơm trưa sinh viên, bún phở, bánh mì, đồ uống giải khát, cà phê và khu bàn ghế nghỉ giữa giờ.' }
+        ],
+        amenities: ['Đồ ăn giá sinh viên', 'Không gian ngồi họp nhóm CLB', 'Quạt mát & ổ cắm sạc'],
+        insiderTip: 'Giờ cao điểm đông nhất tại Canteen là 11h35 – 12h25 (ngay khi tan ca sáng). Nếu muốn có chỗ ngồi mát mẻ để ăn trưa hoặc chạy deadline nhóm, bạn nên xuống trước 11h30 hoặc sau 12h30.',
+        illustrationType: 'canteen'
+      },
+      node_bc: {
+        id: 'node_bc',
+        name: 'Nhà B-C — Khối Nối Phía Đông Sân Giữa',
+        shortName: 'Nhà B-C',
+        category: 'academic',
+        categoryLabel: 'Khu nhà học',
+        tag: 'Khối nối giữa Nhà B và Nhà C',
+        x: 771,
+        y: 359,
+        keywords: ['nhà b-c', 'nhà bc', 'khối nối bc', 'sân đông'],
+        summary: 'Khối nhà học nằm ở rìa phía Đông của sân trung tâm, đối diện Canteen qua khoảng sân nhỏ và nối nhịp giữa Nhà B với Nhà C.',
+        floors: [
+          { floor: 'Các tầng', desc: 'Các phòng học chuyên đề, phòng bộ môn và phòng làm việc của giảng viên.' }
+        ],
+        amenities: ['Gần Cổng số 2', 'Sát Canteen', 'Không gian tách biệt ồn ào'],
+        insiderTip: 'Tương tự Nhà A-B, tân sinh viên rất hay đi nhầm vào Nhà B hoặc Nhà C khi tìm phòng ở Nhà B-C. Hãy đi xuyên qua sân Canteen về phía Đông là thấy ngay tòa nhà này.',
+        illustrationType: 'building_connector'
+      },
+      node_c: {
+        id: 'node_c',
+        name: 'Nhà C — Khu Giảng Đường & Khoa Chuyên Ngành',
+        shortName: 'Nhà C',
+        category: 'academic',
+        categoryLabel: 'Khu nhà học',
+        tag: 'Dãy nhà học lớn phía Nam sân giữa',
+        x: 597,
+        y: 447,
+        keywords: ['nhà c', 'giảng đường c', 'khoa', 'phòng học c'],
+        summary: 'Tòa nhà học ngang dài nằm ngay phía Nam Canteen và Nhà D, trải dài từ trục đường Cổng chính tới sát lối vào Cổng số 2.',
+        floors: [
+          { floor: 'Tầng 1 – 2', desc: 'Hệ thống phòng học tiêu chuẩn, văn phòng một số khoa chuyên ngành.' },
+          { floor: 'Tầng 3 – 4', desc: 'Giảng đường lý thuyết và phòng học ngoại ngữ / chuyên đề.' }
+        ],
+        amenities: ['Tiếp cận được từ cả 2 cổng', 'Ngay cạnh Canteen', 'Hành lang rộng'],
+        insiderTip: 'Đầu phía Đông của Nhà C nằm ngay sát Cổng số 2 (Ngõ 336 Nguyễn Trãi). Nếu học ở đầu Đông Nhà C, đi qua Cổng số 2 chỉ mất chưa đầy 30 giây đi bộ!',
+        illustrationType: 'building_classic'
+      },
+      node_e: {
+        id: 'node_e',
+        name: 'Nhà E — Tòa Nhà Giảng Đường & Hội Trường Lớn',
+        shortName: 'Nhà E',
+        category: 'academic',
+        categoryLabel: 'Khu nhà học & Sự kiện',
+        tag: 'Nơi tổ chức sự kiện & hội thảo lớn',
+        x: 517,
+        y: 550,
+        keywords: ['nhà e', 'hội trường', 'tầng 8 nhà e', 'sự kiện', 'chào tân sinh viên', 'hội thảo', 'thư viện'],
+        summary: 'Tòa nhà hiện đại nằm ở khu vực phía Nam khuôn viên (giữa Nhà C và cánh ngang của Nhà G), nổi tiếng với hội trường lớn tổ chức các chương trình sinh viên.',
+        floors: [
+          { floor: 'Các tầng giảng đường', desc: 'Phòng học trang bị máy chiếu, âm thanh chuẩn và không gian học tập hiện đại.' },
+          { floor: 'Hội trường tầng trên', desc: 'Địa điểm tổ chức Tuần sinh hoạt công dân, tọa đàm khoa học và các đêm nhạc CLB.' }
+        ],
+        amenities: ['Thang máy & thang bộ', 'Hội trường sức chứa lớn', 'Điều hòa mát lạnh'],
+        insiderTip: 'Khi trường thông báo "Tuần sinh hoạt công dân đầu khóa" hoặc các buổi talkshow lớn của Đoàn - Hội tại Hội trường tầng 8 Nhà E, bạn hãy đến sớm 15 phút để đi thang máy tránh bị ùn ứ.',
+        illustrationType: 'building_modern'
+      },
+      node_h: {
+        id: 'node_h',
+        name: 'Nhà H — Khu Giảng Đường Đông Nam',
+        shortName: 'Nhà H',
+        category: 'academic',
+        categoryLabel: 'Khu nhà học',
+        tag: 'Ngay sát Cổng số 2 Ngõ 336',
+        x: 778,
+        y: 580,
+        keywords: ['nhà h', 'đông nam', 'cổng 2', 'giảng đường h'],
+        summary: 'Tòa nhà nằm ở góc Đông Nam khuôn viên, ngay phía dưới Cổng số 2 và bên phải Nhà E.',
+        floors: [
+          { floor: 'Các tầng học', desc: 'Phòng học chuyên ngành, phòng nghiên cứu và khu tự học yên tĩnh.' }
+        ],
+        amenities: ['Bước chân ra là tới Cổng số 2', 'Yên tĩnh, ít tiếng ồn xe cộ'],
+        insiderTip: 'Nhà H nằm khuất ở góc Đông Nam nên nhiều tân sinh viên đi từ Cổng chính hay bị "lạc". Cách dễ nhất: đi thẳng xuống ngã tư Nhà C - Nhà E rồi rẽ trái đi hết hành lang về phía Đông là gặp Nhà H.',
+        illustrationType: 'building_compact'
+      },
+      node_i: {
+        id: 'node_i',
+        name: 'Nhà I — Khu Giảng Đường Tây Nam',
+        shortName: 'Nhà I',
+        category: 'academic',
+        categoryLabel: 'Khu nhà học',
+        tag: 'Góc Tây Nam sát Nhà G',
+        x: 109,
+        y: 583,
+        keywords: ['nhà i', 'tây nam', 'sát nhà g', 'giảng đường i'],
+        summary: 'Tòa nhà nằm ở góc tận cùng phía Tây Nam của khuôn viên, đứng sát liền kề với cánh dọc của Nhà G.',
+        floors: [
+          { floor: 'Các tầng', desc: 'Phòng học các môn đại cương, lý luận chính trị và phòng sinh hoạt chuyên đề.' }
+        ],
+        amenities: ['Không gian tách biệt yên tĩnh', 'Gần bãi gửi xe khu vực cổng'],
+        insiderTip: 'Nhà I và cánh dọc của Nhà G nằm dính sát cạnh nhau ở góc dưới bên trái sơ đồ. Hãy nhìn biển tên gắn trên tường sảnh để phân biệt cửa vào Nhà I (bên ngoài) và Nhà G (bên trong).',
+        illustrationType: 'building_compact'
+      },
+      node_g: {
+        id: 'node_g',
+        name: 'Nhà G — Khu Giảng Đường Chữ L',
+        shortName: 'Nhà G',
+        category: 'academic',
+        categoryLabel: 'Khu nhà học',
+        tag: 'Tòa nhà hình chữ L lớn nhất phía Nam',
+        x: 395,
+        y: 627,
+        keywords: ['nhà g', 'chữ l', 'đại cương', 'giảng đường g', 'tầng 1 g', 'tầng 2 g'],
+        summary: 'Tòa nhà có kiến trúc hình chữ L đặc trưng ôm trọn góc Tây Nam và rìa phía Nam khuôn viên, một đầu sát Nhà I và nhánh ngang chạy dài bên dưới Nhà E.',
+        floors: [
+          { floor: 'Nhánh dọc (sát Nhà I)', desc: 'Các phòng học nhỏ và khu vực cầu thang góc chữ L.' },
+          { floor: 'Nhánh ngang (dưới Nhà E)', desc: 'Hệ thống giảng đường đại cương sức chứa lớn, nơi K69/K70/K71 học rất nhiều môn chung.' }
+        ],
+        amenities: ['Giảng đường rộng rãi', 'Sân nhỏ phía trước thoáng mát', 'Nhiều phòng học đại cương'],
+        insiderTip: 'Vì Nhà G có dạng chữ L rất dài, nếu bạn vào nhầm đầu nhánh dọc (gần Nhà I) trong khi phòng học nằm ở cuối nhánh ngang (gần phía Nhà E/H), bạn sẽ phải đi bộ dọc hành lang khá xa. Hãy nhắm hướng đi thẳng xuống khoảng sân giữa Nhà E và Nhà G!',
+        illustrationType: 'building_lshape'
+      }
+    };
+
+    /**
+     * 2. MẠNG LƯỚI ĐỒ THỊ ĐƯỜNG ĐI BỘ NỘI BỘ (NODES & EDGES CHO THUẬT TOÁN DIJKSTRA)
+     * Mỗi điểm nút (node) nằm đúng trên trục đường đi bộ thực tế trên bản đồ SVG.
+     */
+    const WALK_GRAPH = {
+      nodes: {
+        // Các điểm đích gắn với địa điểm
+        gate_main:   { x: 185, y: 230, label: 'Cổng chính 336 Nguyễn Trãi', isLandmark: true },
+        alley_336:   { x: 1006, y: 255, label: 'Ngõ 336 Nguyễn Trãi', isLandmark: true },
+        gate_2:      { x: 930, y: 495, label: 'Cổng số 2 (Ngõ 336)', isLandmark: true },
+        node_a:      { x: 597, y: 155, label: 'Sảnh Nhà A', isLandmark: true },
+        node_ab:     { x: 771, y: 218, label: 'Sảnh Nhà A-B', isLandmark: true },
+        node_b:      { x: 597, y: 292, label: 'Sảnh Nhà B', isLandmark: true },
+        node_d:      { x: 411, y: 360, label: 'Sảnh Nhà D', isLandmark: true },
+        node_canteen:{ x: 578, y: 346, label: 'Canteen Nhân Văn', isLandmark: true },
+        node_bc:     { x: 771, y: 346, label: 'Sảnh Nhà B-C', isLandmark: true },
+        node_c:      { x: 597, y: 486, label: 'Sảnh Nhà C', isLandmark: true },
+        node_e:      { x: 517, y: 516, label: 'Sảnh Nhà E', isLandmark: true },
+        node_h:      { x: 778, y: 516, label: 'Sảnh Nhà H', isLandmark: true },
+        node_i:      { x: 154, y: 595, label: 'Sảnh Nhà I', isLandmark: true },
+        node_g:      { x: 395, y: 595, label: 'Sảnh Nhà G (nhánh ngang)', isLandmark: true },
+
+        // Các nút ngã rẽ giao thông trung gian
+        j_ave_north: { x: 185, y: 180, label: 'Ngã rẽ hành lang Bắc (hướng Nhà A)' },
+        j_walk_nw:   { x: 310, y: 180, label: 'Đầu Tây hành lang Nhà A' },
+        j_walk_ne:   { x: 855, y: 180, label: 'Góc Đông Bắc (Nhà A & Nhà A-B)' },
+        j_east_ab:   { x: 855, y: 218, label: 'Lối rẽ vào Nhà A-B' },
+        j_east_b:    { x: 855, y: 292, label: 'Đầu Đông Nhà B' },
+        j_ave_b:     { x: 185, y: 292, label: 'Đầu Tây Nhà B' },
+        j_ave_court: { x: 185, y: 346, label: 'Ngã rẽ vào Sân giữa (góc Nhà D)' },
+        j_court_d:   { x: 411, y: 346, label: 'Lối vào trước Nhà D & Canteen' },
+        j_east_court:{ x: 855, y: 346, label: 'Đầu Đông sân giữa (trước Nhà B-C)' },
+        j_ave_south: { x: 185, y: 495, label: 'Ngã ba hành lang giữa Nhà C & Nhà E' },
+        j_south_e:   { x: 517, y: 495, label: 'Lối vào trước Nhà E' },
+        j_south_c:   { x: 597, y: 495, label: 'Hành lang trước sảnh Nhà C' },
+        j_south_h:   { x: 778, y: 495, label: 'Ngã rẽ vào Nhà H' },
+        j_gate2_in:  { x: 855, y: 495, label: 'Ngã ba trong Cổng số 2' },
+        j_alley_g2:  { x: 1006, y: 495, label: 'Đầu Ngõ 336 rẽ vào Cổng số 2' },
+        j_ave_ig:    { x: 185, y: 595, label: 'Ngã rẽ cụm Nhà I và Nhà G' },
+        j_ig_mid:    { x: 285, y: 595, label: 'Lối vào góc chữ L Nhà G' }
+      },
+      // Danh sách cạnh vô hướng [nodeA, nodeB, distanceInMeters, customInstruction]
+      edges: [
+        ['gate_main', 'j_ave_north', 35, 'Đi ngược lên phía Bắc theo trục đường lớn từ Cổng chính'],
+        ['gate_main', 'j_ave_b', 42, 'Đi thẳng theo trục đường chính phía Tây hướng về dãy Nhà B'],
+        ['j_ave_north', 'j_walk_nw', 85, 'Rẽ vào hành lang phía Bắc hướng về sảnh Nhà A'],
+        ['j_walk_nw', 'node_a', 190, 'Đi thẳng dọc hành lang phía trước Nhà A'],
+        ['node_a', 'j_walk_ne', 175, 'Tiếp tục đi hết hành lang phía Đông Nhà A'],
+        ['j_walk_ne', 'j_east_ab', 30, 'Đi xuống theo hành lang phía Đông'],
+        ['j_east_ab', 'node_ab', 58, 'Rẽ vào sảnh khối nối Nhà A-B'],
+        ['j_east_ab', 'j_east_b', 52, 'Đi dọc hành lang Đông xuống đầu Nhà B'],
+        ['j_ave_b', 'j_ave_court', 38, 'Tiếp tục đi thẳng trên trục Tây tới góc Nhà D'],
+        ['j_ave_b', 'node_b', 275, 'Rẽ vào hành lang dọc theo dãy Nhà B'],
+        ['node_b', 'j_east_b', 175, 'Đi hết hành lang phía Đông dãy Nhà B'],
+        ['j_east_b', 'j_east_court', 40, 'Đi xuống dọc hành lang phía Đông'],
+        ['j_ave_court', 'j_court_d', 155, 'Rẽ vào lối sân trung tâm (theo mũi tên chỉ hướng trên sơ đồ)'],
+        ['j_court_d', 'node_d', 18, 'Tới ngay sảnh Nhà D bên tay phải'],
+        ['j_court_d', 'node_canteen', 115, 'Đi thẳng vào khu vực Canteen xanh mát giữa sân'],
+        ['node_canteen', 'node_bc', 130, 'Đi xuyên qua sân Canteen về phía Đông tới Nhà B-C'],
+        ['node_bc', 'j_east_court', 58, 'Đi ra hành lang phía Đông cạnh Nhà B-C'],
+        ['j_east_court', 'j_gate2_in', 105, 'Đi thẳng dọc hành lang Đông xuống phía Nhà C và Cổng số 2'],
+        ['j_ave_court', 'j_ave_south', 102, 'Đi thẳng tiếp trên trục đường chính phía Tây qua đầu Nhà D và Nhà C'],
+        ['j_ave_south', 'j_south_e', 225, 'Rẽ vào hành lang rộng nằm giữa dãy Nhà C và Nhà E'],
+        ['j_south_e', 'node_e', 20, 'Rẽ vào sảnh chính Nhà E'],
+        ['j_south_e', 'j_south_c', 55, 'Đi tiếp dọc hành lang giữa Nhà C và Nhà E'],
+        ['j_south_c', 'node_c', 14, 'Rẽ vào sảnh chính Nhà C'],
+        ['j_south_c', 'j_south_h', 125, 'Đi thẳng về phía Đông dọc theo chân Nhà C'],
+        ['j_south_h', 'node_h', 22, 'Rẽ vào sảnh Nhà H ở góc Đông Nam'],
+        ['j_south_h', 'j_gate2_in', 55, 'Đi tiếp tới ngã ba giao với Cổng số 2'],
+        ['j_gate2_in', 'gate_2', 52, 'Đi thẳng ra lối mở Cổng số 2'],
+        ['gate_2', 'j_alley_g2', 52, 'Bước ra Ngõ 336 Nguyễn Trãi'],
+        ['j_alley_g2', 'alley_336', 165, 'Đi dọc theo Ngõ 336 Nguyễn Trãi'],
+        ['j_ave_south', 'j_ave_ig', 72, 'Đi thẳng xuống cuối trục đường chính phía Tây'],
+        ['j_ave_ig', 'node_i', 26, 'Rẽ phải vào sảnh Nhà I ở góc Tây Nam'],
+        ['j_ave_ig', 'j_ig_mid', 70, 'Rẽ trái đi vào lối sân trước cụm Nhà G'],
+        ['j_ig_mid', 'node_g', 80, 'Đi dọc theo sân trước để tới sảnh chính nhánh ngang Nhà G']
+      ]
+    };
+
+    /**
+     * 3. THUẬT TOÁN TÌM ĐƯỜNG NGẮN NHẤT DIJKSTRA & SINH CHỈ DẪN RẼ TIẾNG VIỆT
+     */
+    function findShortestPath(startId, endId) {
+      if (startId === endId) {
+        return { path: [startId], totalDistance: 0, steps: [] };
+      }
+
+      const nodes = WALK_GRAPH.nodes;
+      const adj = {};
+      Object.keys(nodes).forEach(id => { adj[id] = []; });
+
+      WALK_GRAPH.edges.forEach(([u, v, dist, hint]) => {
+        adj[u].push({ to: v, dist, hint });
+        adj[v].push({ to: u, dist, hint });
+      });
+
+      const distMap = {};
+      const prevMap = {};
+      const visited = new Set();
+
+      Object.keys(nodes).forEach(id => {
+        distMap[id] = Infinity;
+        prevMap[id] = null;
+      });
+      distMap[startId] = 0;
+
+      while (visited.size < Object.keys(nodes).length) {
+        let u = null;
+        let minDist = Infinity;
+        for (const id of Object.keys(nodes)) {
+          if (!visited.has(id) && distMap[id] < minDist) {
+            minDist = distMap[id];
+            u = id;
+          }
+        }
+        if (!u || u === endId) break;
+        visited.add(u);
+
+        for (const edge of adj[u]) {
+          if (visited.has(edge.to)) continue;
+          const alt = distMap[u] + edge.dist;
+          if (alt < distMap[edge.to]) {
+            distMap[edge.to] = alt;
+            prevMap[edge.to] = { node: u, edgeDist: edge.dist, hint: edge.hint };
+          }
+        }
+      }
+
+      // Truy vết lộ trình
+      const path = [];
+      const edgeDetails = [];
+      let curr = endId;
+      while (curr) {
+        path.unshift(curr);
+        if (prevMap[curr]) {
+          edgeDetails.unshift(prevMap[curr]);
+          curr = prevMap[curr].node;
+        } else {
+          curr = null;
+        }
+      }
+
+      // Tạo danh sách các bước hướng dẫn rẽ thông minh
+      const steps = [];
+      for (let i = 0; i < path.length - 1; i++) {
+        const currNodeId = path[i];
+        const nextNodeId = path[i + 1];
+        const currPt = nodes[currNodeId];
+        const nextPt = nodes[nextNodeId];
+        const segDist = edgeDetails[i].edgeDist;
+
+        let turnType = 'straight';
+        let turnLabel = 'Đi thẳng';
+
+        if (i === 0) {
+          turnType = 'start';
+          turnLabel = 'Xuất phát';
+        } else {
+          const prevPt = nodes[path[i - 1]];
+          const v1x = currPt.x - prevPt.x;
+          const v1y = currPt.y - prevPt.y;
+          const v2x = nextPt.x - currPt.x;
+          const v2y = nextPt.y - currPt.y;
+          const cross = v1x * v2y - v1y * v2x;
+          const dot = v1x * v2x + v1y * v2y;
+          const angle = Math.atan2(cross, dot) * (180 / Math.PI);
+
+          if (angle > 35) {
+            turnType = 'right';
+            turnLabel = 'Rẽ phải';
+          } else if (angle < -35) {
+            turnType = 'left';
+            turnLabel = 'Rẽ trái';
+          } else {
+            turnType = 'straight';
+            turnLabel = 'Đi thẳng';
+          }
+        }
+
+        const isFinalStep = (i === path.length - 2);
+        let description = '';
+        if (i === 0) {
+          description = `Từ ${currPt.label}, di chuyển hướng về ${nextPt.label}.`;
+        } else if (isFinalStep) {
+          description = `${turnLabel} tại ${currPt.label} để tới điểm đến ${nextPt.label}.`;
+        } else {
+          description = `${turnLabel} tại ${currPt.label}, tiếp tục hướng tới ${nextPt.label}.`;
+        }
+
+        steps.push({
+          stepNumber: i + 1,
+          nodeId: currNodeId,
+          targetNodeId: nextNodeId,
+          x: currPt.x,
+          y: currPt.y,
+          turnType,
+          turnLabel,
+          description,
+          distance: segDist,
+          isFinal: isFinalStep
+        });
+      }
+
+      // Thêm bước chạm đích cuối cùng
+      const endPt = nodes[endId];
+      steps.push({
+        stepNumber: steps.length + 1,
+        nodeId: endId,
+        targetNodeId: endId,
+        x: endPt.x,
+        y: endPt.y,
+        turnType: 'arrive',
+        turnLabel: 'Đã tới nơi',
+        description: `Bạn đã đến ${endPt.label}. Bấm xem thẻ "Chi tiết & Bí kíp" để kiểm tra tầng học và lưu ý!`,
+        distance: 0,
+        isFinal: true
+      });
+
+      return {
+        path,
+        totalDistance: distMap[endId],
+        steps
+      };
+    }
+
+    /**
+     * 4. HÀM TẠO MINH HỌA KIẾN TRÚC SVG RIÊNG CHO TỪNG TÒA NHÀ
+     */
+    function getBuildingIllustrationSVG(type) {
+      switch (type) {
+        case 'canteen':
+          return `
+            <svg viewBox="0 0 320 110" class="w-full h-28 rounded-2xl bg-gradient-to-br from-emerald-50 to-teal-100/70 border border-emerald-200/80">
+              <rect x="20" y="78" width="280" height="16" rx="4" fill="#D1FAE5"/>
+              <rect x="70" y="34" width="180" height="48" rx="6" fill="#74C69D" stroke="#2D6A4F" stroke-width="2"/>
+              <path d="M 62 36 L 160 14 L 258 36 Z" fill="#2D6A4F"/>
+              <rect x="142" y="50" width="36" height="32" rx="3" fill="#ECFDF5" stroke="#2D6A4F" stroke-width="1.5"/>
+              <circle cx="46" cy="64" r="14" fill="#40916C"/><rect x="44" y="74" width="4" height="10" fill="#78350F"/>
+              <circle cx="274" cy="64" r="14" fill="#52B788"/><rect x="272" y="74" width="4" height="10" fill="#78350F"/>
+              <text x="160" y="30" text-anchor="middle" fill="#FFFFFF" font-size="9" font-weight="800" letter-spacing="1">CANTEEN NHÂN VĂN</text>
+            </svg>`;
+        case 'gate_main':
+        case 'gate_2':
+          return `
+            <svg viewBox="0 0 320 110" class="w-full h-28 rounded-2xl bg-gradient-to-br from-blue-50 to-indigo-100/60 border border-blue-200/80">
+              <rect x="20" y="82" width="280" height="14" rx="4" fill="#DBEAFE"/>
+              <rect x="85" y="28" width="24" height="56" rx="3" fill="#1D4E89"/>
+              <rect x="211" y="28" width="24" height="56" rx="3" fill="#1D4E89"/>
+              <rect x="76" y="20" width="168" height="16" rx="4" fill="#8B1E24"/>
+              <text x="160" y="31" text-anchor="middle" fill="#FDE073" font-size="8.5" font-weight="800" letter-spacing="0.8">ĐHKHXH&amp;NV · 336 NGUYỄN TRÃI</text>
+              <path d="M 140 84 L 140 54 Q 160 44 180 54 L 180 84" fill="none" stroke="#1D4E89" stroke-width="2" stroke-dasharray="4 3"/>
+            </svg>`;
+        case 'building_lshape':
+          return `
+            <svg viewBox="0 0 320 110" class="w-full h-28 rounded-2xl bg-gradient-to-br from-amber-50 to-orange-100/60 border border-amber-200/80">
+              <rect x="25" y="84" width="270" height="12" rx="4" fill="#FEF3C7"/>
+              <path d="M 75 22 L 125 22 L 125 56 L 245 56 L 245 86 L 75 86 Z" fill="#F5C84C" stroke="#B97E14" stroke-width="2" stroke-linejoin="round"/>
+              <rect x="88" y="32" width="24" height="14" rx="2" fill="#FFFBEB"/>
+              <rect x="88" y="64" width="24" height="14" rx="2" fill="#FFFBEB"/>
+              <rect x="135" y="64" width="26" height="14" rx="2" fill="#FFFBEB"/>
+              <rect x="172" y="64" width="26" height="14" rx="2" fill="#FFFBEB"/>
+              <rect x="208" y="64" width="26" height="14" rx="2" fill="#FFFBEB"/>
+              <text x="185" y="45" text-anchor="middle" fill="#92600A" font-size="9" font-weight="800">KIẾN TRÚC CHỮ L · NHÀ G</text>
+            </svg>`;
+        case 'building_connector':
+          return `
+            <svg viewBox="0 0 320 110" class="w-full h-28 rounded-2xl bg-gradient-to-br from-amber-50 to-stone-100 border border-amber-200/80">
+              <rect x="35" y="34" width="75" height="52" rx="4" fill="#FDE68A" stroke="#D99B26" stroke-width="1.5" opacity="0.6"/>
+              <rect x="210" y="34" width="75" height="52" rx="4" fill="#FDE68A" stroke="#D99B26" stroke-width="1.5" opacity="0.6"/>
+              <rect x="115" y="24" width="90" height="62" rx="5" fill="#F5C84C" stroke="#8B1E24" stroke-width="2"/>
+              <rect x="130" y="36" width="24" height="14" rx="2" fill="#FFFBEB"/>
+              <rect x="166" y="36" width="24" height="14" rx="2" fill="#FFFBEB"/>
+              <rect x="148" y="60" width="24" height="26" rx="2" fill="#8B1E24"/>
+              <text x="160" y="16" text-anchor="middle" fill="#8B1E24" font-size="8.5" font-weight="800">KHỐI NỐI PHÍA ĐÔNG</text>
+            </svg>`;
+        default:
+          return `
+            <svg viewBox="0 0 320 110" class="w-full h-28 rounded-2xl bg-gradient-to-br from-red-50/70 via-amber-50/80 to-stone-100 border border-amber-200/80">
+              <rect x="24" y="84" width="272" height="12" rx="4" fill="#FDE68A" opacity="0.5"/>
+              <rect x="55" y="28" width="210" height="58" rx="5" fill="#F5C84C" stroke="#B97E14" stroke-width="2"/>
+              <rect x="50" y="20" width="220" height="10" rx="3" fill="#8B1E24"/>
+              <g fill="#FFFBEB" stroke="#D99B26" stroke-width="1">
+                <rect x="72" y="38" width="24" height="14" rx="2"/>
+                <rect x="108" y="38" width="24" height="14" rx="2"/>
+                <rect x="188" y="38" width="24" height="14" rx="2"/>
+                <rect x="224" y="38" width="24" height="14" rx="2"/>
+                <rect x="72" y="60" width="24" height="14" rx="2"/>
+                <rect x="108" y="60" width="24" height="14" rx="2"/>
+                <rect x="188" y="60" width="24" height="14" rx="2"/>
+                <rect x="224" y="60" width="24" height="14" rx="2"/>
+              </g>
+              <rect x="146" y="52" width="28" height="34" rx="3" fill="#8B1E24"/>
+            </svg>`;
+      }
+    }
+
+    /**
+     * 5. QUẢN LÝ TRẠNG THÁI ỨNG DỤNG (STATE)
+     */
+    const state = {
+      startId: 'gate_main',
+      endId: 'node_canteen',
+      selectedLocationId: 'node_canteen',
+      activeTab: 'route', // 'route' | 'detail' | 'directory'
+      activeLayer: 'all', // 'all' | 'academic' | 'service' | 'gate' | 'custom'
+      isPinMode: false,
+      pendingPinCoords: null,
+      customPins: [],
+      // Biến đổi Pan & Zoom bản đồ SVG
+      transform: {
+        x: 0,
+        y: 0,
+        scale: 1
+      },
+      isDragging: false,
+      dragStart: { x: 0, y: 0 },
+      hasDraggedMoved: false
+    };
+
+    // Tải ghim cá nhân từ localStorage
+    function loadCustomPins() {
+      try {
+        const raw = localStorage.getItem('ussh_compass_custom_pins');
+        if (raw) {
+          state.customPins = JSON.parse(raw);
+        }
+      } catch (e) {
+        console.warn('Không thể đọc ghim từ localStorage:', e);
+        state.customPins = [];
+      }
+    }
+
+    function saveCustomPins() {
+      try {
+        localStorage.setItem('ussh_compass_custom_pins', JSON.stringify(state.customPins));
+      } catch (e) {
+        console.warn('Không thể lưu ghim vào localStorage:', e);
+      }
+    }
+
+    // Tìm nút đường đi bộ gần nhất cho tọa độ bất kỳ (dùng khi dẫn đường tới ghim cá nhân)
+    function findNearestWalkNode(x, y) {
+      let bestId = 'node_canteen';
+      let minDist = Infinity;
+      Object.entries(WALK_GRAPH.nodes).forEach(([id, pt]) => {
+        const d = Math.hypot(pt.x - x, pt.y - y);
+        if (d < minDist) {
+          minDist = d;
+          bestId = id;
+        }
+      });
+      return bestId;
+    }
+
+    // Hiển thị thông báo Toast
+    let toastTimer = null;
+    function showToast(message, icon = '✨') {
+      const toast = document.getElementById('toastNotification');
+      document.getElementById('toastMessage').textContent = message;
+      document.getElementById('toastIcon').textContent = icon;
+      toast.classList.remove('opacity-0', 'translate-y-3');
+      toast.classList.add('opacity-100', 'translate-y-0');
+
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('opacity-100', 'translate-y-0');
+        toast.classList.add('opacity-0', 'translate-y-3');
+      }, 2800);
+    }
+
+    /**
+     * 6. RENDER GIAO DIỆN & CẬP NHẬT LỘ TRÌNH
+     */
+    function populateSelectOptions() {
+      const selectStart = document.getElementById('selectStart');
+      const selectEnd = document.getElementById('selectEnd');
+
+      const buildOptionsHTML = (selectedVal) => {
+        let html = `<optgroup label="🚪 Cổng & Lối đi">`;
+        ['gate_main', 'gate_2', 'alley_336'].forEach(id => {
+          const loc = CAMPUS_LOCATIONS[id];
+          html += `<option value="${id}" ${id === selectedVal ? 'selected' : ''}>${loc.name}</option>`;
+        });
+        html += `</optgroup>`;
+
+        html += `<optgroup label="🏛️ Khu nhà học & Dịch vụ">`;
+        ['node_a', 'node_ab', 'node_b', 'node_bc', 'node_c', 'node_d', 'node_e', 'node_g', 'node_h', 'node_i', 'node_canteen'].forEach(id => {
+          const loc = CAMPUS_LOCATIONS[id];
+          html += `<option value="${id}" ${id === selectedVal ? 'selected' : ''}>${loc.name}</option>`;
+        });
+        html += `</optgroup>`;
+
+        if (state.customPins.length > 0) {
+          html += `<optgroup label="📌 Ghim chú thích của tôi">`;
+          state.customPins.forEach(pin => {
+            const val = `pin:${pin.id}`;
+            html += `<option value="${val}" ${val === selectedVal ? 'selected' : ''}>📌 ${pin.title}</option>`;
+          });
+          html += `</optgroup>`;
+        }
+        return html;
+      };
+
+      selectStart.innerHTML = buildOptionsHTML(state.startId);
+      selectEnd.innerHTML = buildOptionsHTML(state.endId);
+    }
+
+    // Giải mã ID điểm đi/đến (hỗ trợ cả địa điểm chuẩn lẫn ghim cá nhân pin:xxx)
+    function resolveEndpoint(endpointId) {
+      if (endpointId.startsWith('pin:')) {
+        const pinId = endpointId.slice(4);
+        const pin = state.customPins.find(p => p.id === pinId);
+        if (pin) {
+          return {
+            graphNodeId: findNearestWalkNode(pin.x, pin.y),
+            displayName: pin.title,
+            exactCoords: { x: pin.x, y: pin.y },
+            isCustomPin: true,
+            pinData: pin
+          };
+        }
+      }
+      const loc = CAMPUS_LOCATIONS[endpointId] || CAMPUS_LOCATIONS.node_canteen;
+      const node = WALK_GRAPH.nodes[endpointId];
+      return {
+        graphNodeId: endpointId,
+        displayName: loc.shortName,
+        fullName: loc.name,
+        exactCoords: { x: node.x, y: node.y },
+        isCustomPin: false,
+        locData: loc
+      };
+    }
+
+    function updateRouteAndUI() {
+      const startInfo = resolveEndpoint(state.startId);
+      const endInfo = resolveEndpoint(state.endId);
+
+      const result = findShortestPath(startInfo.graphNodeId, endInfo.graphNodeId);
+      const points = result.path.map(id => WALK_GRAPH.nodes[id]);
+
+      // Nếu điểm đầu hoặc cuối là ghim cá nhân, nối thêm đoạn ngắn tới đúng tọa độ ghim
+      if (startInfo.isCustomPin) {
+        points.unshift(startInfo.exactCoords);
+      }
+      if (endInfo.isCustomPin) {
+        points.push(endInfo.exactCoords);
+      }
+
+      const pointsStr = points.map(p => `${p.x},${p.y}`).join(' ');
+      document.getElementById('routePolylineHalo').setAttribute('points', pointsStr);
+      document.getElementById('routePolylineBase').setAttribute('points', pointsStr);
+      document.getElementById('routePolylineAnim').setAttribute('points', pointsStr);
+
+      // Đặt marker xuất phát và đích
+      const firstPt = points[0];
+      const lastPt = points[points.length - 1];
+      document.getElementById('markerStart').setAttribute('transform', `translate(${firstPt.x}, ${firstPt.y})`);
+      document.getElementById('markerEnd').setAttribute('transform', `translate(${lastPt.x}, ${lastPt.y})`);
+
+      // Vẽ các chấm ngã rẽ trung gian
+      const turnNodesGroup = document.getElementById('routeTurnNodes');
+      turnNodesGroup.innerHTML = '';
+      result.steps.forEach((step, idx) => {
+        if (idx > 0 && !step.isFinal) {
+          const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+          circle.setAttribute('cx', step.x);
+          circle.setAttribute('cy', step.y);
+          circle.setAttribute('r', '5');
+          circle.setAttribute('fill', '#FFFFFF');
+          circle.setAttribute('stroke', '#8B1E24');
+          circle.setAttribute('stroke-width', '2.5');
+          turnNodesGroup.appendChild(circle);
+        }
+      });
+
+      // Cập nhật thẻ tổng quan lộ trình
+      const totalDist = Math.max(10, result.totalDistance);
+      const walkMinutes = Math.max(1, Math.ceil(totalDist / 65)); // ~65m/phút tốc độ đi bộ khuôn viên
+      document.getElementById('routeHeadline').textContent = `${startInfo.displayName} → ${endInfo.displayName}`;
+      document.getElementById('routeDuration').textContent = `~${walkMinutes} phút`;
+      document.getElementById('routeDistance').textContent = `${totalDist} mét`;
+      document.getElementById('routeStepBadge').textContent = result.steps.length;
+
+      // Gợi ý ngữ cảnh đặc biệt cho tuyến đường
+      const contextTipEl = document.getElementById('routeContextTip');
+      if (state.startId === state.endId) {
+        contextTipEl.innerHTML = `<span class="shrink-0">📍</span><span>Bạn đang chọn cùng một điểm xuất phát và điểm đến.</span>`;
+      } else if (result.path.includes('gate_2')) {
+        contextTipEl.innerHTML = `<span class="shrink-0">⚡</span><span>Lộ trình sử dụng lối tắt <strong>Cổng số 2 (Ngõ 336)</strong> giúp tiết kiệm đáng kể thời gian đi bộ!</span>`;
+      } else if (endInfo.locData && endInfo.locData.insiderTip) {
+        contextTipEl.innerHTML = `<span class="shrink-0">💡</span><span>${endInfo.locData.insiderTip}</span>`;
+      } else if (endInfo.isCustomPin && endInfo.pinData.note) {
+        contextTipEl.innerHTML = `<span class="shrink-0">📌</span><span>Ghi chú ghim của bạn: ${endInfo.pinData.note}</span>`;
+      }
+
+      // Render danh sách chỉ dẫn từng bước (Turn-by-turn)
+      const listEl = document.getElementById('turnByTurnList');
+      listEl.innerHTML = '';
+
+      result.steps.forEach((step) => {
+        const iconMap = {
+          start: '🔵',
+          straight: '⬆️',
+          left: '↰',
+          right: '↱',
+          arrive: '🏁'
+        };
+        const badgeColorMap = {
+          start: 'bg-blue-100 text-blue-800',
+          straight: 'bg-stone-100 text-stone-700',
+          left: 'bg-amber-100 text-amber-900',
+          right: 'bg-amber-100 text-amber-900',
+          arrive: 'bg-red-100 text-ussh-red'
+        };
+
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.className = 'w-full text-left p-3 rounded-2xl bg-white border border-stone-200/90 hover:border-ussh-red/60 hover:bg-red-50/20 transition flex items-start gap-3 group';
+        card.innerHTML = `
+          <div class="w-8 h-8 rounded-xl ${badgeColorMap[step.turnType]} flex items-center justify-center font-bold text-sm shrink-0 mt-0.5">
+            ${iconMap[step.turnType]}
+          </div>
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-extrabold uppercase tracking-wide text-stone-800 group-hover:text-ussh-red">
+                Bước ${step.stepNumber}: ${step.turnLabel}
+              </span>
+              ${step.distance > 0 ? `<span class="font-mono text-[11px] font-semibold text-stone-400">${step.distance}m</span>` : ''}
+            </div>
+            <p class="text-xs sm:text-[13px] text-stone-600 mt-1 leading-relaxed">${step.description}</p>
+          </div>
+        `;
+        card.addEventListener('click', () => {
+          focusMapOnPoint(step.x, step.y, 1.35);
+          showToast(`Bước ${step.stepNumber}: ${step.turnLabel}`, iconMap[step.turnType]);
+        });
+        listEl.appendChild(card);
+      });
+
+      // Cập nhật Highlight tòa nhà đang chọn trên SVG
+      document.querySelectorAll('.building-group').forEach(el => {
+        el.classList.toggle('is-selected', el.dataset.locId === state.selectedLocationId);
+      });
+    }
+
+    /**
+     * 7. RENDER THẺ CHI TIẾT TÒA NHÀ & BÍ KÍP KHÓA TRÊN
+     */
+    function renderLocationDetail(locId) {
+      state.selectedLocationId = locId;
+      const loc = CAMPUS_LOCATIONS[locId];
+      if (!loc) return;
+
+      document.querySelectorAll('.building-group').forEach(el => {
+        el.classList.toggle('is-selected', el.dataset.locId === locId);
+      });
+
+      const panel = document.getElementById('panelDetail');
+      const isService = loc.category === 'service';
+      const isGate = loc.category === 'gate';
+      const badgeStyle = isService
+        ? 'bg-emerald-100 text-emerald-900 border-emerald-300'
+        : isGate
+          ? 'bg-blue-100 text-blue-900 border-blue-300'
+          : 'bg-amber-100 text-amber-900 border-amber-300';
+
+      panel.innerHTML = `
+        <div class="space-y-3.5">
+          <!-- Minh họa kiến trúc SVG riêng -->
+          ${getBuildingIllustrationSVG(loc.illustrationType)}
+
+          <div>
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${badgeStyle}">
+                ${loc.categoryLabel}
+              </span>
+              <span class="text-[11px] font-semibold text-stone-400">${loc.tag}</span>
+            </div>
+            <h2 class="font-serif font-bold text-lg text-stone-900 mt-1.5 leading-snug">${loc.name}</h2>
+            <p class="text-xs sm:text-[13px] text-stone-600 mt-1.5 leading-relaxed">${loc.summary}</p>
+          </div>
+
+          <!-- 2 Nút hành động nhanh: Dẫn đường tới đây / Đặt làm điểm xuất phát -->
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" id="btnRouteToSelected"
+              class="py-2.5 px-3 rounded-xl bg-ussh-red text-white text-xs font-bold hover:bg-ussh-crimson shadow-sm active:scale-95 transition flex items-center justify-center gap-1.5">
+              <span>🧭 Dẫn đường tới đây</span>
+            </button>
+            <button type="button" id="btnStartFromSelected"
+              class="py-2.5 px-3 rounded-xl bg-stone-100 text-stone-800 border border-stone-200 text-xs font-bold hover:bg-stone-200/70 active:scale-95 transition flex items-center justify-center gap-1.5">
+              <span>📍 Xuất phát từ đây</span>
+            </button>
+          </div>
+
+          <!-- Thẻ Bí Kíp Tân Sinh Viên (Điểm nhấn đặc sắc) -->
+          <div class="rounded-2xl bg-gradient-to-br from-amber-50 to-orange-50/80 border border-amber-300/80 p-3.5 space-y-1.5">
+            <div class="flex items-center gap-1.5 text-amber-950 font-extrabold text-xs uppercase tracking-wider">
+              <span>🎓</span>
+              <span>Bí kíp khóa trên dành cho tân sinh viên</span>
+            </div>
+            <p class="text-xs sm:text-[13px] text-amber-950/90 leading-relaxed">
+              ${loc.insiderTip}
+            </p>
+          </div>
+
+          <!-- Sơ đồ chức năng các tầng -->
+          <div class="space-y-2">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-stone-500">Chức năng &amp; Bố trí không gian</h3>
+            <div class="space-y-1.5">
+              ${loc.floors.map(f => `
+                <div class="p-2.5 rounded-xl bg-stone-50 border border-stone-200/80 flex items-start gap-2.5">
+                  <span class="px-2 py-0.5 rounded-lg bg-white border border-stone-200 font-mono text-[11px] font-bold text-ussh-red shrink-0">
+                    ${f.floor}
+                  </span>
+                  <p class="text-xs text-stone-700 leading-relaxed">${f.desc}</p>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- Tiện ích xung quanh -->
+          <div>
+            <h3 class="text-xs font-bold uppercase tracking-wider text-stone-500 mb-2">Tiện ích &amp; Điểm cộng</h3>
+            <div class="flex flex-wrap gap-1.5">
+              ${loc.amenities.map(a => `
+                <span class="px-2.5 py-1 rounded-full bg-white border border-stone-200 text-[11px] font-medium text-stone-700">
+                  ✓ ${a}
+                </span>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('btnRouteToSelected').addEventListener('click', () => {
+        state.endId = locId;
+        populateSelectOptions();
+        updateRouteAndUI();
+        switchTab('route');
+        showToast(`Đã lập lộ trình tới ${loc.shortName}`, '🧭');
+      });
+
+      document.getElementById('btnStartFromSelected').addEventListener('click', () => {
+        state.startId = locId;
+        populateSelectOptions();
+        updateRouteAndUI();
+        switchTab('route');
+        showToast(`Đã đặt điểm xuất phát tại ${loc.shortName}`, '📍');
+      });
+    }
+
+    /**
+     * 8. RENDER DANH MỤC ĐỊA ĐIỂM & GHIM CÁ NHÂN
+     */
+    function renderDirectoryAndPins() {
+      document.getElementById('pinCountBadge').textContent = state.customPins.length;
+
+      // 1. Render ghim cá nhân trên Sidebar
+      const pinsContainer = document.getElementById('customPinsList');
+      if (state.customPins.length === 0) {
+        pinsContainer.innerHTML = `
+          <div class="p-3.5 rounded-2xl border border-dashed border-stone-300 bg-stone-50/70 text-center space-y-1">
+            <p class="text-xs font-semibold text-stone-600">Chưa có ghim chú thích cá nhân nào</p>
+            <p class="text-[11px] text-stone-400">Bấm "Ghim chú thích" trên thanh công cụ để lưu phòng học hoặc điểm hẹn của riêng bạn.</p>
+          </div>
+        `;
+      } else {
+        const typeEmoji = { class: '📚', meetup: '🤝', utility: '☕' };
+        pinsContainer.innerHTML = state.customPins.map(pin => `
+          <div class="p-3 rounded-2xl bg-purple-50/60 border border-purple-200/80 flex items-start justify-between gap-2">
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center gap-1.5">
+                <span>${typeEmoji[pin.type] || '📌'}</span>
+                <h4 class="text-xs font-bold text-stone-900 truncate">${pin.title}</h4>
+              </div>
+              ${pin.note ? `<p class="text-[11px] text-stone-600 mt-1 leading-snug">${pin.note}</p>` : ''}
+              <div class="flex items-center gap-2 mt-2">
+                <button type="button" data-route-pin="${pin.id}"
+                  class="text-[11px] font-bold text-ussh-red hover:underline">
+                  🧭 Dẫn đường tới ghim
+                </button>
+                <button type="button" data-focus-pin="${pin.id}"
+                  class="text-[11px] font-semibold text-purple-800 hover:underline">
+                  👁️ Xem trên bản đồ
+                </button>
+              </div>
+            </div>
+            <button type="button" data-delete-pin="${pin.id}" title="Xóa ghim"
+              class="p-1.5 rounded-lg text-stone-400 hover:text-red-600 hover:bg-red-50 transition">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M3 6h18M8 6V4h8v2m-9 0v14h10V6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+          </div>
+        `).join('');
+
+        pinsContainer.querySelectorAll('[data-route-pin]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.endId = `pin:${btn.dataset.routePin}`;
+            populateSelectOptions();
+            updateRouteAndUI();
+            switchTab('route');
+            showToast('Đang dẫn đường tới ghim cá nhân', '📌');
+          });
+        });
+
+        pinsContainer.querySelectorAll('[data-focus-pin]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const p = state.customPins.find(item => item.id === btn.dataset.focusPin);
+            if (p) focusMapOnPoint(p.x, p.y, 1.45);
+          });
+        });
+
+        pinsContainer.querySelectorAll('[data-delete-pin]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const delId = btn.dataset.deletePin;
+            state.customPins = state.customPins.filter(p => p.id !== delId);
+            if (state.endId === `pin:${delId}`) state.endId = 'node_canteen';
+            if (state.startId === `pin:${delId}`) state.startId = 'gate_main';
+            saveCustomPins();
+            populateSelectOptions();
+            renderDirectoryAndPins();
+            renderCustomPinsOnSvg();
+            updateRouteAndUI();
+            showToast('Đã xóa ghim chú thích', '🗑️');
+          });
+        });
+      }
+
+      // 2. Render danh sách toàn bộ tòa nhà
+      const allList = document.getElementById('allLocationsList');
+      allList.innerHTML = Object.values(CAMPUS_LOCATIONS).map(loc => {
+        const dotColor = loc.category === 'service'
+          ? 'bg-ussh-greenLight'
+          : loc.category === 'gate'
+            ? 'bg-blue-800'
+            : 'bg-ussh-goldDark';
+        return `
+          <div class="p-2.5 rounded-2xl bg-white border border-stone-200/90 hover:border-ussh-red/50 transition flex items-center justify-between gap-2">
+            <button type="button" data-inspect-loc="${loc.id}" class="flex items-center gap-2.5 min-w-0 flex-1 text-left">
+              <span class="w-3 h-3 rounded-full ${dotColor} shrink-0"></span>
+              <div class="min-w-0">
+                <div class="text-xs font-bold text-stone-800 truncate">${loc.name}</div>
+                <div class="text-[11px] text-stone-500 truncate">${loc.tag}</div>
+              </div>
+            </button>
+            <button type="button" data-go-loc="${loc.id}"
+              class="px-2.5 py-1.5 rounded-xl bg-red-50 text-ussh-red text-[11px] font-bold hover:bg-ussh-red hover:text-white transition shrink-0">
+              Đi tới
+            </button>
+          </div>
+        `;
+      }).join('');
+
+      allList.querySelectorAll('[data-inspect-loc]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.inspectLoc;
+          renderLocationDetail(id);
+          switchTab('detail');
+          const loc = CAMPUS_LOCATIONS[id];
+          if (loc) focusMapOnPoint(loc.x, loc.y, 1.3);
+        });
+      });
+
+      allList.querySelectorAll('[data-go-loc]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.goLoc;
+          state.endId = id;
+          populateSelectOptions();
+          updateRouteAndUI();
+          switchTab('route');
+        });
+      });
+    }
+
+    // Vẽ các ghim cá nhân lên trên SVG bản đồ
+    function renderCustomPinsOnSvg() {
+      const layer = document.getElementById('customPinsLayer');
+      layer.innerHTML = '';
+
+      if (state.activeLayer !== 'all' && state.activeLayer !== 'custom') {
+        return;
+      }
+
+      state.customPins.forEach(pin => {
+        const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+        g.setAttribute('transform', `translate(${pin.x}, ${pin.y})`);
+        g.setAttribute('class', 'cursor-pointer');
+        g.innerHTML = `
+          <circle cx="0" cy="0" r="14" fill="#9333EA" fill-opacity="0.22"/>
+          <path d="M 0 -22 C -7 -22 -12 -16 -12 -9 C -12 -2 0 8 0 8 C 0 8 12 -2 12 -9 C 12 -16 7 -22 0 -22 Z"
+            fill="#7E22CE" stroke="#FFFFFF" stroke-width="2"/>
+          <circle cx="0" cy="-10" r="3.5" fill="#FDE047"/>
+          <rect x="-52" y="11" width="104" height="20" rx="6" fill="#581C87" stroke="#FFFFFF" stroke-width="1.2"/>
+          <text x="0" y="24" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="700">
+            ${pin.title.length > 15 ? pin.title.slice(0, 14) + '…' : pin.title}
+          </text>
+        `;
+        g.addEventListener('click', (e) => {
+          e.stopPropagation();
+          state.endId = `pin:${pin.id}`;
+          populateSelectOptions();
+          updateRouteAndUI();
+          switchTab('route');
+          showToast(`Dẫn đường tới: ${pin.title}`, '📌');
+        });
+        layer.appendChild(g);
+      });
+    }
+
+    /**
+     * 9. CHUYỂN TAB SIDEBAR & BỘ LỌC LỚP BẢN ĐỒ
+     */
+    function switchTab(tabName) {
+      state.activeTab = tabName;
+      const tabs = {
+        route: { btn: document.getElementById('tabBtnRoute'), panel: document.getElementById('panelRoute') },
+        detail: { btn: document.getElementById('tabBtnDetail'), panel: document.getElementById('panelDetail') },
+        directory: { btn: document.getElementById('tabBtnDirectory'), panel: document.getElementById('panelDirectory') }
+      };
+
+      Object.entries(tabs).forEach(([key, item]) => {
+        const isActive = key === tabName;
+        item.panel.classList.toggle('hidden', !isActive);
+        if (isActive) {
+          item.btn.classList.add('border-ussh-red', 'text-ussh-red', 'font-bold');
+          item.btn.classList.remove('border-transparent', 'text-stone-500', 'font-semibold');
+        } else {
+          item.btn.classList.remove('border-ussh-red', 'text-ussh-red', 'font-bold');
+          item.btn.classList.add('border-transparent', 'text-stone-500', 'font-semibold');
+        }
+      });
+    }
+
+    function applyMapLayerFilter(layerName) {
+      state.activeLayer = layerName;
+      document.querySelectorAll('.layer-btn').forEach(btn => {
+        const active = btn.dataset.layer === layerName;
+        if (active) {
+          btn.classList.add('active', 'bg-ussh-red', 'text-white', 'shadow-sm', 'font-bold');
+          btn.classList.remove('text-stone-700', 'font-semibold');
+        } else {
+          btn.classList.remove('active', 'bg-ussh-red', 'text-white', 'shadow-sm', 'font-bold');
+          btn.classList.add('text-stone-700', 'font-semibold');
+        }
+      });
+
+      document.querySelectorAll('.building-group').forEach(el => {
+        const cat = el.dataset.category;
+        const shouldDim = layerName !== 'all' && layerName !== cat;
+        el.classList.toggle('is-dimmed', shouldDim);
+      });
+
+      renderCustomPinsOnSvg();
+    }
+
+    /**
+     * 10. TÌM KIẾM THÔNG MINH THEO TÒA NHÀ & NHU CẦU SINH VIÊN
+     */
+    function handleSearchInput(query) {
+      const dropdown = document.getElementById('searchResultsDropdown');
+      const clearBtn = document.getElementById('btnClearSearch');
+      const q = query.trim().toLowerCase();
+
+      clearBtn.classList.toggle('hidden', q.length === 0);
+
+      if (!q) {
+        dropdown.classList.add('hidden');
+        return;
+      }
+
+      const matches = [];
+      Object.values(CAMPUS_LOCATIONS).forEach(loc => {
+        const haystack = [
+          loc.name,
+          loc.shortName,
+          loc.tag,
+          loc.summary,
+          ...loc.keywords,
+          ...loc.floors.map(f => `${f.floor} ${f.desc}`)
+        ].join(' ').toLowerCase();
+
+        if (haystack.includes(q)) {
+          matches.push({
+            id: loc.id,
+            title: loc.name,
+            subtitle: loc.tag,
+            badge: loc.category === 'service' ? 'Dịch vụ' : loc.category === 'gate' ? 'Cổng' : 'Nhà học'
+          });
+        }
+      });
+
+      state.customPins.forEach(pin => {
+        if (`${pin.title} ${pin.note}`.toLowerCase().includes(q)) {
+          matches.push({
+            id: `pin:${pin.id}`,
+            title: `📌 ${pin.title}`,
+            subtitle: pin.note || 'Ghim chú thích cá nhân',
+            badge: 'Ghim'
+          });
+        }
+      });
+
+      if (matches.length === 0) {
+        dropdown.innerHTML = `
+          <div class="p-4 text-center text-xs text-stone-500">
+            Không tìm thấy địa điểm khớp với "<strong>${query}</strong>". Thử tìm: <em>Nhà A-B, Canteen, Nộp hồ sơ, Nhà G, Cổng 2</em>.
+          </div>
+        `;
+      } else {
+        dropdown.innerHTML = matches.map(m => `
+          <button type="button" data-search-pick="${m.id}"
+            class="w-full text-left px-3.5 py-2.5 hover:bg-red-50/60 transition flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <div class="text-xs font-bold text-stone-900 truncate">${m.title}</div>
+              <div class="text-[11px] text-stone-500 truncate">${m.subtitle}</div>
+            </div>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-stone-100 text-stone-700 shrink-0">
+              ${m.badge}
+            </span>
+          </button>
+        `).join('');
+
+        dropdown.querySelectorAll('[data-search-pick]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const pickedId = btn.dataset.searchPick;
+            state.endId = pickedId;
+            populateSelectOptions();
+            updateRouteAndUI();
+            if (!pickedId.startsWith('pin:')) {
+              renderLocationDetail(pickedId);
+            }
+            switchTab('route');
+            dropdown.classList.add('hidden');
+            document.getElementById('searchInput').value = '';
+            clearBtn.classList.add('hidden');
+          });
+        });
+      }
+
+      dropdown.classList.remove('hidden');
+    }
+
+    /**
+     * 11. HỆ THỐNG PAN & ZOOM MƯỢT MÀ CHO BẢN ĐỒ SVG (CHUỘT + CẢM ỨNG)
+     */
+    function applySvgTransform() {
+      const group = document.getElementById('mapTransformGroup');
+      const { x, y, scale } = state.transform;
+      group.setAttribute('transform', `translate(${x}, ${y}) scale(${scale})`);
+    }
+
+    function focusMapOnPoint(svgX, svgY, targetScale = 1.3) {
+      state.transform.scale = targetScale;
+      state.transform.x = 550 - svgX * targetScale;
+      state.transform.y = 380 - svgY * targetScale;
+      applySvgTransform();
+    }
+
+    function zoomAtCenter(factor) {
+      const newScale = Math.min(2.6, Math.max(0.75, state.transform.scale * factor));
+      const ratio = newScale / state.transform.scale;
+      state.transform.x = 550 - (550 - state.transform.x) * ratio;
+      state.transform.y = 380 - (380 - state.transform.y) * ratio;
+      state.transform.scale = newScale;
+      applySvgTransform();
+    }
+
+    function resetMapView() {
+      state.transform = { x: 0, y: 0, scale: 1 };
+      applySvgTransform();
+    }
+
+    function screenToSvgCoords(clientX, clientY) {
+      const svg = document.getElementById('campusSvg');
+      const rect = svg.getBoundingClientRect();
+      // ViewBox là 1100 x 760 với preserveAspectRatio="xMidYMid meet"
+      const scaleX = rect.width / 1100;
+      const scaleY = rect.height / 760;
+      const fitScale = Math.min(scaleX, scaleY);
+      const offsetX = (rect.width - 1100 * fitScale) / 2;
+      const offsetY = (rect.height - 760 * fitScale) / 2;
+
+      const rawSvgX = (clientX - rect.left - offsetX) / fitScale;
+      const rawSvgY = (clientY - rect.top - offsetY) / fitScale;
+
+      return {
+        x: Math.round((rawSvgX - state.transform.x) / state.transform.scale),
+        y: Math.round((rawSvgY - state.transform.y) / state.transform.scale)
+      };
+    }
+
+    function setupMapInteractions() {
+      const viewport = document.getElementById('mapViewport');
+      const svg = document.getElementById('campusSvg');
+
+      // Kéo thả bằng chuột
+      viewport.addEventListener('mousedown', (e) => {
+        if (e.target.closest('button')) return;
+        state.isDragging = true;
+        state.hasDraggedMoved = false;
+        state.dragStart = { x: e.clientX - state.transform.x, y: e.clientY - state.transform.y };
+      });
+
+      window.addEventListener('mousemove', (e) => {
+        if (!state.isDragging) return;
+        const dx = e.clientX - state.dragStart.x;
+        const dy = e.clientY - state.dragStart.y;
+        if (Math.hypot(dx - state.transform.x, dy - state.transform.y) > 4) {
+          state.hasDraggedMoved = true;
+        }
+        state.transform.x = dx;
+        state.transform.y = dy;
+        applySvgTransform();
+      });
+
+      window.addEventListener('mouseup', () => {
+        state.isDragging = false;
+      });
+
+      // Cuộn chuột để Zoom
+      viewport.addEventListener('wheel', (e) => {
+        e.preventDefault();
+        const factor = e.deltaY < 0 ? 1.12 : 0.89;
+        zoomAtCenter(factor);
+      }, { passive: false });
+
+      // Hỗ trợ cảm ứng (Touch drag & Pinch zoom)
+      let initialPinchDist = null;
+      viewport.addEventListener('touchstart', (e) => {
+        if (e.target.closest('button')) return;
+        if (e.touches.length === 1) {
+          state.isDragging = true;
+          state.hasDraggedMoved = false;
+          state.dragStart = {
+            x: e.touches[0].clientX - state.transform.x,
+            y: e.touches[0].clientY - state.transform.y
+          };
+        } else if (e.touches.length === 2) {
+          state.isDragging = false;
+          initialPinchDist = Math.hypot(
+            e.touches[0].clientX - e.touches[1].clientX,
+            e.touches[0].clientY - e.touches[1].clientY
+          );
+        }
+      }, { passive: true });
+
+      viewport.addEventListener('touchmove', (e) => {
+        if (e.touches.length === 1 && state.isDragging) {
+          const dx = e.touches[0].clientX - state.dragStart.x;
+          const dy = e.touches[0].clientY - state.dragStart.y;
+          if (Math.hypot(dx - state.transform.x, dy - state.transform.y) > 5) {
+            state.hasDraggedMoved = true;
+          }
+          state.transform.x = dx;
+          state.transform.y = dy;
+          applySvgTransform();
+        } else if (e.touches.length === 2 && initialPinchDist) {
+          const currentDist = Math.hypot(
+            e.touches[0].clientX - e.touches[1].clientX,
+            e.touches[0].clientY - e.touches[1].clientY
+          );
+          const factor = currentDist / initialPinchDist;
+          initialPinchDist = currentDist;
+          zoomAtCenter(factor);
+        }
+      }, { passive: true });
+
+      viewport.addEventListener('touchend', () => {
+        state.isDragging = false;
+        initialPinchDist = null;
+      });
+
+      // Bấm vào bản đồ để đặt ghim mới (khi bật chế độ Ghim chú thích)
+      svg.addEventListener('click', (e) => {
+        if (state.hasDraggedMoved) return;
+        if (!state.isPinMode) return;
+
+        const pt = screenToSvgCoords(e.clientX, e.clientY);
+        if (pt.x < 30 || pt.x > 1070 || pt.y < 70 || pt.y > 685) {
+          showToast('Vui lòng chọn vị trí nằm trong phạm vi sơ đồ trường', '⚠️');
+          return;
+        }
+        state.pendingPinCoords = pt;
+        document.getElementById('pinTitleInput').value = '';
+        document.getElementById('pinNoteInput').value = '';
+        document.getElementById('customPinModal').classList.remove('hidden');
+        setTimeout(() => document.getElementById('pinTitleInput').focus(), 80);
+      });
+
+      // Bấm vào từng khối nhà trên SVG
+      document.querySelectorAll('.building-group').forEach(el => {
+        el.addEventListener('click', (e) => {
+          if (state.hasDraggedMoved || state.isPinMode) return;
+          e.stopPropagation();
+          const locId = el.dataset.locId;
+          renderLocationDetail(locId);
+          switchTab('detail');
+        });
+      });
+    }
+
+    /**
+     * 12. KHỞI TẠO TOÀN BỘ SỰ KIỆN KHI TRANG TẢI XONG
+     */
+    window.addEventListener('DOMContentLoaded', () => {
+      loadCustomPins();
+      populateSelectOptions();
+      renderLocationDetail(state.endId);
+      renderDirectoryAndPins();
+      renderCustomPinsOnSvg();
+      updateRouteAndUI();
+      setupMapInteractions();
+
+      // Sự kiện chọn điểm đi / điểm đến / đảo chiều
+      document.getElementById('selectStart').addEventListener('change', (e) => {
+        state.startId = e.target.value;
+        updateRouteAndUI();
+      });
+
+      document.getElementById('selectEnd').addEventListener('change', (e) => {
+        state.endId = e.target.value;
+        updateRouteAndUI();
+        if (!state.endId.startsWith('pin:')) {
+          renderLocationDetail(state.endId);
+        }
+      });
+
+      document.getElementById('btnSwapRoute').addEventListener('click', () => {
+        const temp = state.startId;
+        state.startId = state.endId;
+        state.endId = temp;
+        populateSelectOptions();
+        updateRouteAndUI();
+        showToast('Đã đảo chiều điểm đi và điểm đến', '🔄');
+      });
+
+      // Chip gợi ý nhanh 1 chạm
+      document.querySelectorAll('.quick-chip').forEach(chip => {
+        chip.addEventListener('click', () => {
+          const destId = chip.dataset.quickDest;
+          state.endId = destId;
+          populateSelectOptions();
+          renderLocationDetail(destId);
+          updateRouteAndUI();
+          switchTab('route');
+          const loc = CAMPUS_LOCATIONS[destId];
+          if (loc) showToast(`Dẫn đường tới ${loc.shortName}`, '🧭');
+        });
+      });
+
+      // Tabs
+      document.getElementById('tabBtnRoute').addEventListener('click', () => switchTab('route'));
+      document.getElementById('tabBtnDetail').addEventListener('click', () => switchTab('detail'));
+      document.getElementById('tabBtnDirectory').addEventListener('click', () => switchTab('directory'));
+
+      // Bộ lọc lớp bản đồ
+      document.querySelectorAll('.layer-btn').forEach(btn => {
+        btn.addEventListener('click', () => applyMapLayerFilter(btn.dataset.layer));
+      });
+
+      // Tìm kiếm
+      const searchInput = document.getElementById('searchInput');
+      searchInput.addEventListener('input', (e) => handleSearchInput(e.target.value));
+      document.getElementById('btnClearSearch').addEventListener('click', () => {
+        searchInput.value = '';
+        handleSearchInput('');
+      });
+      document.addEventListener('click', (e) => {
+        if (!e.target.closest('#searchInput') && !e.target.closest('#searchResultsDropdown')) {
+          document.getElementById('searchResultsDropdown').classList.add('hidden');
+        }
+      });
+
+      // Điều khiển Zoom & Reset
+      document.getElementById('btnZoomIn').addEventListener('click', () => zoomAtCenter(1.2));
+      document.getElementById('btnZoomOut').addEventListener('click', () => zoomAtCenter(0.82));
+      document.getElementById('btnResetView').addEventListener('click', () => {
+        resetMapView();
+        showToast('Đã đưa bản đồ về toàn cảnh sân trường', '🗺️');
+      });
+
+      // Modal Check-in vị trí đứng hiện tại
+      const checkinModal = document.getElementById('checkinModal');
+      const checkinGrid = document.getElementById('checkinOptionsGrid');
+      const landmarkIds = ['gate_main', 'gate_2', 'node_canteen', 'node_a', 'node_b', 'node_c', 'node_e', 'node_g'];
+      checkinGrid.innerHTML = landmarkIds.map(id => {
+        const loc = CAMPUS_LOCATIONS[id];
+        return `
+          <button type="button" data-checkin-id="${id}"
+            class="p-2.5 rounded-2xl border border-stone-200 hover:border-ussh-red hover:bg-red-50/60 text-left transition flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-ussh-red shrink-0"></span>
+            <span class="text-xs font-bold text-stone-800 truncate">${loc.shortName}</span>
+          </button>
+        `;
+      }).join('');
+
+      checkinGrid.querySelectorAll('[data-checkin-id]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.checkinId;
+          state.startId = id;
+          populateSelectOptions();
+          updateRouteAndUI();
+          checkinModal.classList.add('hidden');
+          const loc = CAMPUS_LOCATIONS[id];
+          if (loc) {
+            focusMapOnPoint(loc.x, loc.y, 1.25);
+            showToast(`Đã cập nhật vị trí của bạn: ${loc.shortName}`, '📍');
+          }
+        });
+      });
+
+      document.getElementById('btnOpenCheckin').addEventListener('click', () => checkinModal.classList.remove('hidden'));
+      document.getElementById('btnCloseCheckin').addEventListener('click', () => checkinModal.classList.add('hidden'));
+      checkinModal.addEventListener('click', (e) => {
+        if (e.target === checkinModal) checkinModal.classList.add('hidden');
+      });
+
+      // Chế độ Ghim chú thích cá nhân
+      const setPinMode = (enabled) => {
+        state.isPinMode = enabled;
+        const banner = document.getElementById('pinModeBanner');
+        const btn = document.getElementById('btnTogglePinMode');
+        banner.classList.toggle('hidden', !enabled);
+        if (enabled) {
+          btn.classList.add('bg-amber-400', 'text-stone-950', 'border-amber-500');
+          btn.classList.remove('bg-stone-100', 'text-stone-700');
+        } else {
+          btn.classList.remove('bg-amber-400', 'text-stone-950', 'border-amber-500');
+          btn.classList.add('bg-stone-100', 'text-stone-700');
+        }
+      };
+
+      document.getElementById('btnTogglePinMode').addEventListener('click', () => setPinMode(!state.isPinMode));
+      document.getElementById('btnAddPinFromTab').addEventListener('click', () => {
+        setPinMode(true);
+        showToast('Chạm vào một điểm trên bản đồ để ghim', '📌');
+      });
+      document.getElementById('btnCancelPinMode').addEventListener('click', () => setPinMode(false));
+
+      const closePinModal = () => {
+        document.getElementById('customPinModal').classList.add('hidden');
+        setPinMode(false);
+      };
+      document.getElementById('btnClosePinModal').addEventListener('click', closePinModal);
+      document.getElementById('btnCancelPinForm').addEventListener('click', closePinModal);
+
+      document.getElementById('customPinForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (!state.pendingPinCoords) return;
+
+        const title = document.getElementById('pinTitleInput').value.trim();
+        const note = document.getElementById('pinNoteInput').value.trim();
+        const type = document.querySelector('input[name="pinType"]:checked').value;
+
+        const newPin = {
+          id: Date.now().toString(36),
+          title,
+          note,
+          type,
+          x: state.pendingPinCoords.x,
+          y: state.pendingPinCoords.y
+        };
+
+        state.customPins.unshift(newPin);
+        saveCustomPins();
+        populateSelectOptions();
+        renderDirectoryAndPins();
+        renderCustomPinsOnSvg();
+
+        state.endId = `pin:${newPin.id}`;
+        populateSelectOptions();
+        updateRouteAndUI();
+        closePinModal();
+        showToast(`Đã lưu ghim "${title}" lên bản đồ`, '📌');
+      });
+
+      // Mở rộng / thu gọn Drawer trên màn hình Mobile
+      let isDrawerExpanded = false;
+      document.getElementById('mobileDrawerHandle').addEventListener('click', () => {
+        const drawer = document.getElementById('controlDrawer');
+        const btnText = document.getElementById('btnToggleDrawerHeight');
+        isDrawerExpanded = !isDrawerExpanded;
+        if (isDrawerExpanded) {
+          drawer.classList.remove('h-[50vh]');
+          drawer.classList.add('h-[78vh]');
+          btnText.textContent = 'Thu gọn ▼';
+        } else {
+          drawer.classList.remove('h-[78vh]');
+          drawer.classList.add('h-[50vh]');
+          btnText.textContent = 'Mở rộng ▲';
+        }
+      });
+    });
+  </script>
+</body>
+</html>
