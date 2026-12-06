@@ -2890,7 +2890,46 @@
                 showToast('Vui lòng nhập mã phòng, tên Tòa hoặc Khoa/Viện cần tìm!');
                 return;
             }
-            const matched = roomSearchDB.find(item => item.keys.some(k => q.includes(k))) || {
+            // --- Tìm theo MÃ PHÒNG: Tòa B-C, Tòa G, Tòa I ---
+const ROOM_RULES = {
+    bc: { nodeId: 'toa-bc', name: 'Tòa B-C', code: 'BC', hint: 'BC101 và BC102 (Tầng 1)',
+          ok: (f, n, num) => num === 101 || num === 102 },
+    g:  { nodeId: 'toa-g',  name: 'Tòa G',   code: 'G',  hint: 'G101 – G106 (các tầng 1–4 tương tự), thêm G407 ở Tầng 4, và G501 – G503 ở Tầng 5',
+          ok: (f, n, num) => (f >= 1 && f <= 4 && n >= 1 && n <= 6) || num === 407 || (f === 5 && n >= 1 && n <= 3) },
+    i:  { nodeId: 'toa-i',  name: 'Tòa I',   code: 'I',  hint: 'I101 – I404 (Tầng 1 – Tầng 4)',
+          ok: (f, n, num) => f >= 1 && f <= 4 && n >= 1 }
+};
+const rq = q.replace(/b\s*-\s*c/g, 'bc');
+const rHit = rq.match(/(^|[^a-zà-ỹ0-9])(bc|g|i)\s*[.\-_]?\s*(\d{3})(?!\d)/) ||
+             rq.match(/(^|\D)(\d{3})\s*(?:tòa|nhà)\s*(bc|g|i)(?![a-zà-ỹ])/);
+let roomResult = null;
+if (rHit) {
+    const letter = isNaN(rHit[2]) ? rHit[2] : rHit[3];
+    const num = parseInt(isNaN(rHit[2]) ? rHit[3] : rHit[2], 10);
+    const rule = ROOM_RULES[letter];
+    const floor = Math.floor(num / 100);
+    const base = roomSearchDB.find(it => it.nodeId === rule.nodeId && it.keys.some(k => k.startsWith('tòa')));
+    if (rule.ok(floor, num % 100, num)) {
+        roomResult = {
+            nodeId: rule.nodeId,
+            badge: `${rule.name} • Tầng ${floor}`,
+            title: `Phòng ${rule.code}${num} – Tầng ${floor} ${rule.name}`,
+            time: base ? base.time : '~2 phút đi bộ',
+            direction: (base ? base.direction.replace(/[.]$/, '') + ', ' : 'Đi tới ' + rule.name + ', ') + `rồi lên Tầng ${floor}.`,
+            tip: `Chữ số đầu của mã phòng là số tầng (VD: ${rule.code}${num} ở Tầng ${floor} ${rule.name}).`
+        };
+    } else {
+        roomResult = {
+            nodeId: rule.nodeId,
+            badge: rule.name,
+            title: `Không có phòng ${rule.code}${num} ở ${rule.name}`,
+            time: base ? base.time : '~2 phút đi bộ',
+            direction: `${rule.name} hiện có các phòng: ${rule.hint}.`,
+            tip: 'Hãy kiểm tra lại mã phòng, hoặc bấm "Xem trên bản đồ" để định vị tòa.'
+        };
+    }
+}
+           const matched = roomResult || roomSearchDB.find(item => item.keys.some(k => q.includes(k))) || {
                 nodeId: 'toa-e',
                 badge: 'VNU-USSH • 336 Nguyễn Trãi',
                 title: `Kết quả tra cứu cho "${query}"`,
