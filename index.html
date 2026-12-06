@@ -2897,7 +2897,7 @@ const ROOM_RULES = {
     g:  { nodeId: 'toa-g',  name: 'Tòa G',   code: 'G',  hint: 'G101 – G106 (các tầng 1–4 tương tự), thêm G407 ở Tầng 4, và G501 – G503 ở Tầng 5',
           ok: (f, n, num) => (f >= 1 && f <= 4 && n >= 1 && n <= 6) || num === 407 || (f === 5 && n >= 1 && n <= 3) },
     i:  { nodeId: 'toa-i',  name: 'Tòa I',   code: 'I',  hint: 'I101 – I404 (Tầng 1 – Tầng 4)',
-          ok: (f, n, num) => f >= 1 && f <= 4 && n >= 1 }
+          ok: (f, n, num) => f >= 1 && f <= 4 && n >= 1 && n <= 2) }
 };
 const rq = q.replace(/b\s*-\s*c/g, 'bc');
 const rHit = rq.match(/(^|[^a-zà-ỹ0-9])(bc|g|i)\s*[.\-_]?\s*(\d{3})(?!\d)/) ||
