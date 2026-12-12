@@ -1448,39 +1448,6 @@
         // 1. DỮ LIỆU ĐẦY ĐỦ 22 ĐỊA ĐIỂM & TÒA NHÀ (BAO GỒM VP ĐOÀN, HỘI)
         // =========================================================================
         const campusNodes = {
-            'cong-chinh': {
-                shortName: 'Cổng chính 336 Nguyễn Trãi',
-                badge: 'Cổng vào chính',
-                badgeClass: 'bg-blue-100 text-blue-900',
-                walkTime: 'Điểm xuất phát',
-                title: 'Cổng Chính 336 Nguyễn Trãi',
-                subtitle: 'Cổng chính vào khuôn viên Trường ĐH KHXH&NV từ mặt đường Nguyễn Trãi',
-                rooms: ['Lối vào trục chính khuôn viên', 'Sát Tòa bv (Bảo vệ)', 'Kết nối thẳng tới Tòa A, B, C, E, G, I'],
-                tip: 'Từ Cổng chính 336 Nguyễn Trãi đi thẳng dọc trục đường chính để tới Tòa E, Phòng tự học, Tòa G, Tòa H hoặc rẽ sang dãy Tòa A, B, C.',
-                wc: 'Nhà vệ sinh gần nhất tại Sân Chính hoặc Tầng 1 Tòa E'
-            },
-            'cong-so-2': {
-                shortName: 'Cổng số 2 (Ngõ 336)',
-                badge: 'Cổng phụ kết nối Ngõ 336',
-                badgeClass: 'bg-teal-100 text-teal-900',
-                walkTime: '~1.5 phút đi bộ',
-                title: 'Cổng Số 2 – Kết Nối Ngõ 336 Nguyễn Trãi',
-                subtitle: 'Nút giao giữa Tòa C, Tòa H với Tòa M – Thư viện ĐHQGHN & Nhà để xe',
-                rooms: ['Lối thông sang Nhà để xe (cuối Ngõ 336)', 'Lối thông sang Tòa M – Thư viện ĐHQGHN', 'Lối vào Sân Chính, Tòa E, Phòng tự học, Tòa C & Tòa H'],
-                tip: 'Đi qua Cổng số 2 giúp sinh viên gửi xe ở Nhà để xe (cuối Ngõ 336) hoặc học ở Tòa M (Thư viện) đi bộ thẳng vào Sân Chính, Tòa H, Tòa E, Tòa C cực kỳ nhanh chóng.',
-                wc: 'Nhà vệ sinh ngay tại Sân Chính & WC kế bên'
-            },
-            'ngo-336': {
-                shortName: 'Ngõ 336 Nguyễn Trãi',
-                badge: 'Trục đường Ngõ 336',
-                badgeClass: 'bg-sky-100 text-sky-900',
-                walkTime: '~1 phút đi bộ',
-                title: 'Ngõ 336 Nguyễn Trãi',
-                subtitle: 'Trục đường bên phải khuôn viên dẫn tới Tòa M (Thư viện), Cổng số 2 và Nhà để xe',
-                rooms: ['Lối vào Tòa M – Thư viện ĐHQGHN', 'Lối thẳng xuống Nhà để xe cuối ngõ', 'Lối rẽ vào Cổng số 2'],
-                tip: 'Từ Nhà để xe cuối Ngõ 336 có thể đi bộ ngược lên Cổng số 2 để vào thẳng khuôn viên trường.',
-                wc: 'Sử dụng Nhà vệ sinh bên trong Tòa M – Thư viện ĐHQGHN'
-            },
             'khu-soat-ve': {
                 shortName: 'Khu vực soát vé và gửi xe',
                 badge: 'Kiểm soát & Gửi xe',
@@ -2975,12 +2942,15 @@
             { keys: ['tòa bv', 'bảo vệ'], nodeId: 'toa-bv', badge: 'Tòa bv', title: 'Tòa bv – Phòng Thường Trực Bảo Vệ', time: '~0.5 phút đi bộ', direction: 'Nằm ngay bên trái khi đi từ Cổng chính 336 Nguyễn Trãi vào.', tip: 'Hỗ trợ chỉ dẫn và tiếp nhận đồ thất lạc.' },
             { keys: ['thpt', 'chuyên'], nodeId: 'thpt-chuyen', badge: 'Trường THPT Chuyên', title: 'Trường THPT Chuyên KHXH&NV', time: '~1.5 phút đi bộ', direction: 'Đi theo lối giữa Tòa A và Tòa B tới Trường THPT Chuyên ở góc phải.', tip: 'Đơn vị trực thuộc VNU-USSH.' },
             { keys: ['canteen', 'căng tin', 'ăn trưa'], nodeId: 'canteen', badge: 'Canteen', title: 'Canteen – Khu Ăn Uống Sinh Viên', time: '~2 phút đi bộ', direction: 'Từ trục chính rẽ vào đường giữa Tòa B và Tòa D, đi xuống lối nhỏ tới cửa Canteen (sát phía trên Tòa C).', tip: 'Phục vụ cơm trưa và đồ uống sinh viên.' },
-            { keys: ['nhà để xe', 'ngõ 336'], nodeId: 'nha-de-xe', badge: 'Nhà để xe • Cuối Ngõ 336', title: 'Nhà Để Xe – Cuối Ngõ 336 Nguyễn Trãi', time: '~3.5 phút đi bộ', direction: 'Đi dọc Ngõ 336 Nguyễn Trãi xuống phía dưới Tòa M (Thư viện) là Nhà để xe.', tip: 'Gửi xe xong có thể đi bộ ngược Ngõ 336 xuyên Cổng số 2 vào trường.' },
+            { keys: ['nhà để xe'], nodeId: 'nha-de-xe', badge: 'Nhà để xe • Cuối Ngõ 336', title: 'Nhà Để Xe – Cuối Ngõ 336 Nguyễn Trãi', time: '~3.5 phút đi bộ', direction: 'Đi dọc Ngõ 336 Nguyễn Trãi xuống phía dưới Tòa M (Thư viện) là Nhà để xe.', tip: 'Gửi xe xong có thể đi bộ ngược Ngõ 336 xuyên Cổng số 2 vào trường.' },
             { keys: ['tự nhiên'], nodeId: 'khu-de-xe-tu-nhien', badge: 'Khu để xe bên Tự nhiên', title: 'Khu Để Xe Bên Tự Nhiên', time: '~2 phút đi bộ', direction: 'Đã bỏ nửa bức tường ngăn nên bạn đi bộ thẳng ngang vào trục chính & Sân Chính.', tip: 'Thuận tiện kết nối trực tiếp vào trung tâm khuôn viên.' },
             { keys: ['soát vé'], nodeId: 'khu-soat-ve', badge: 'Khu vực soát vé', title: 'Khu Vực Soát Vé Và Gửi Xe', time: '~1 phút đi bộ', direction: 'Đi theo vỉa hè Đường Nguyễn Trãi sang bên phải Cổng chính.', tip: 'Nằm góc trên bên trái ngoài tường rào.' },
             { keys: ['để xe', 'gửi xe', 'xe ussh'], nodeId: 'khu-de-xe-ussh', badge: 'Khu vực để xe USSH', title: 'Khu Vực Để Xe USSH', time: '~3 phút đi bộ', direction: 'Từ Sân Chính rẽ phải theo trục đường bên cạnh Tòa I xuống cuối khuôn viên.', tip: 'Bãi gửi xe chính bên trong khuôn viên trường.' },
             { keys: ['sân chính', 'wc', 'vệ sinh'], nodeId: 'san-trong-wc', badge: 'Sân Chính', title: 'Sân Chính & Khu Trung Tâm', time: '~2 phút đi bộ', direction: 'Đi thẳng từ Cổng chính 336 dọc trục chính tới khoảng sân rộng trước Tòa E.', tip: 'Kết nối thẳng sang Cổng số 2, Tòa E, Phòng tự học, Tòa G, Tòa H.' }
         ];
+
+        // Gõ "ngõ 336" -> Ngõ 336 (đặt cuối danh sách để "nhà để xe ngõ 336" vẫn ra Nhà để xe)
+        roomSearchDB.push({ ...roomSearchDB.find(it => it.nodeId === 'ngo-336'), keys: ['ngõ 336'] });
 
         // >>>>>>>>>> BẮT ĐẦU: TÍNH NĂNG HÌNH ẢNH (phần 1/4 – dữ liệu + hàm hiển thị) <<<<<<<<<<
         // =====================================================================
@@ -3015,40 +2985,6 @@
             'Bảo tàng Lịch sử và Văn hoá': [ { src: 'images/bao-tang-lich-su-van-hoa-anh1.jpg', cap: 'Bảo tàng Lịch sử và Văn hoá – Tầng 3, 4 Tòa D' } ],
             'Viện Chính sách, đổi mới và khoa học liên ngành': [ { src: 'images/vien-chinh-sach.jpg', cap: 'Viện Chính sách, đổi mới và khoa học liên ngành – Tầng 7 Nhà M' } ],
 			};
-
-        // ---- ẢNH CHO TẤT CẢ CÁC TÒA: tự tìm file ảnh thật  images/<mã>.jpg ; chưa có file thì dùng ảnh minh họa ----
-        //      Ví dụ muốn đặt ảnh thật cho Tòa B: chép file vào  images/toa-b.jpg  (Tòa E có 2 ảnh: toa-e.jpg và toa-e-2.jpg)
-        const BUILDING_SAMPLES = {
-            'toa-a':  [ { src: 'images/toa-a.jpg', cap: 'Mặt trước Tòa A – cổng vào sảnh' } ],
-            'toa-b':  [ { src: 'images/toa-b.jpg', cap: 'Mặt trước Tòa B' } ],
-            'toa-bc': [ { src: 'images/toa-bc.jpg', cap: 'Tòa B-C và lối vào phòng BC101, BC102' } ],
-            'toa-c':  [ { src: 'images/toa-c.jpg', cap: 'Tòa C nhìn từ Sân Chính' } ],
-            'toa-d':  [ { src: 'images/toa-d.jpg', cap: 'Mặt trước Tòa D' } ],
-            'toa-e':  [ { src: 'images/toa-e.jpg', cap: 'Tòa E (Hành chính) nhìn từ Sân Chính' },
-                        { src: 'images/toa-e-2.jpg', cap: 'Cửa vào P.105 và P.102, Tầng 1' } ],
-            'toa-g':  [ { src: 'images/toa-g.jpg', cap: 'Mặt trước Tòa G' } ],
-            'toa-h':  [ { src: 'images/toa-h.jpg', cap: 'Mặt trước Tòa H' } ],
-            'toa-i':  [ { src: 'images/toa-i.jpg', cap: 'Mặt trước Tòa I' } ],
-            'toa-m-thu-vien':  [ { src: 'images/toa-m.jpg', cap: 'Tòa M – Thư viện ĐHQGHN' } ],
-            'vp-doan-hoi':     [ { src: 'images/phong-tu-hoc.jpg', cap: 'Phòng tự học (khối nối Tòa E và Tòa H)' } ],
-            'toa-bv':          [ { src: 'images/toa-bv.jpg', cap: 'Tòa bv (Bảo vệ)' } ],
-            'canteen':         [ { src: 'images/canteen.jpg', cap: 'Canteen' } ],
-            'thpt-chuyen':     [ { src: 'images/thpt-chuyen-nhan-van.jpg', cap: 'Trường THPT Chuyên' } ],
-            'khu-soat-ve':     [ { src: 'images/khu-soat-ve.jpg', cap: 'Khu vực soát vé và gửi xe' } ],
-            'khu-de-xe-ussh':  [ { src: 'images/khu-de-xe-ussh-anh1.jpg', cap: 'Khu vực để xe USSH' } ],
-            'khu-de-xe-tu-nhien': [ { src: 'images/khu-de-xe-tu-nhien.jpg', cap: 'Khu để xe bên Tự nhiên' } ],
-            'nha-de-xe':       [ { src: 'images/nha-de-xe.jpg', cap: 'Nhà để xe cuối Ngõ 336' } ],
-		};
-        const BUILDING_NAMES = {'khu-de-xe-ussh': 'Khu vực để xe USSH', 'nha-de-xe': 'Nhà để xe cuối Ngõ 336 (khu để xe bên Tự nhiên)', 'toa-b': 'Tòa B', 'toa-bc': 'Tòa B-C', 'toa-c': 'Tòa C', 'toa-d': 'Tòa D', 'toa-g': 'Tòa G', 'toa-h': 'Tòa H', 'toa-i': 'Tòa I', 'toa-m-thu-vien': 'Tòa M – Thư viện ĐHQGHN', 'vp-doan-hoi': 'Phòng tự học', 'toa-a': 'Tòa A', 'toa-e': 'Tòa E'};
-        const BUILDING_IDS = ['khu-de-xe-ussh', 'nha-de-xe', 'toa-a', 'toa-b', 'toa-bc', 'toa-c', 'toa-d', 'toa-e', 'toa-g', 'toa-h', 'toa-i', 'toa-m-thu-vien', 'vp-doan-hoi'];
-        BUILDING_IDS.forEach(id => {
-            let list = LOCATION_PHOTOS[id];
-            if (list && list.length && !list[0].fallback) {   // ảnh minh họa có sẵn -> thành "ảnh dự phòng"
-                LOCATION_PHOTOS[id] = list.map((it, i) => ({ src: 'images/' + id + (i ? '-' + (i + 1) : '') + '.jpg', fallback: it.src, cap: (it.cap || BUILDING_NAMES[id]).replace(/\s*\(ảnh minh họa\)/, '') }));
-            } else if (!list || !list.length) {
-                LOCATION_PHOTOS[id] = [{ src: 'images/' + id + '.jpg', fallback: BUILDING_SAMPLES[id], cap: BUILDING_NAMES[id] }];
-            }
-        });
 
         var focusedUnit = null;   // khoa đang được "Định vị" (để hiện ảnh riêng của khoa đó)
         function renderUnitPhotos(nodeId) {
@@ -3116,18 +3052,47 @@
         }
 
 
-        // ---- ẢNH ĐƯỜNG VÀO: Cổng chính, Ngõ 336, Cổng số 2 (chép ảnh thật vào images/ với đúng tên để thay ảnh minh họa) ----
-        LOCATION_PHOTOS['cong-chinh'] = [
-            { src: 'images/cong-chinh-1.jpg', fallback: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MDAgMzYwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjAiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiM4ZmQwZmYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNlOGY2ZmYiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iNjAwIiBoZWlnaHQ9IjM2MCIgZmlsbD0idXJsKCNnKSIvPjxjaXJjbGUgY3g9IjU0MCIgY3k9IjUyIiByPSIyOCIgZmlsbD0iI2ZmZTA4YSIvPjxlbGxpcHNlIGN4PSI5MCIgY3k9IjU4IiByeD0iNDQiIHJ5PSIxNSIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjkiLz48cmVjdCB5PSIyNTAiIHdpZHRoPSI2MDAiIGhlaWdodD0iMTEwIiBmaWxsPSIjOWFhNWIxIi8+PHJlY3QgeT0iMjk2IiB3aWR0aD0iNjAwIiBoZWlnaHQ9IjMiIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii43Ii8+PHJlY3QgeD0iNDAiIHk9IjExMCIgd2lkdGg9IjQwIiBoZWlnaHQ9IjE1MCIgZmlsbD0iI2UyZThmMCIgc3Ryb2tlPSIjOTRhM2I4IiBzdHJva2Utd2lkdGg9IjMiLz48cmVjdCB4PSI1MjAiIHk9IjExMCIgd2lkdGg9IjQwIiBoZWlnaHQ9IjE1MCIgZmlsbD0iI2UyZThmMCIgc3Ryb2tlPSIjOTRhM2I4IiBzdHJva2Utd2lkdGg9IjMiLz48cmVjdCB4PSI0MCIgeT0iODYiIHdpZHRoPSI1MjAiIGhlaWdodD0iNDAiIHJ4PSI4IiBmaWxsPSIjMTc0MDdhIi8+PHRleHQgeD0iMzAwIiB5PSIxMTQiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjZmZmIj5D4buUTkcgQ0jDjU5IIDMzNiBOR1VZ4buETiBUUsODSTwvdGV4dD48cmVjdCB4PSI0NDAiIHk9IjE3MCIgd2lkdGg9IjcwIiBoZWlnaHQ9IjgwIiByeD0iNiIgZmlsbD0iI2Y1OWUwYiIvPjx0ZXh0IHg9IjQ3NSIgeT0iMjA4IiBmb250LWZhbWlseT0iQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNCIgZm9udC13ZWlnaHQ9IjcwMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iI2ZmZiI+QuG6ok8gVuG7hjwvdGV4dD48cGF0aCBkPSJNMTIwIDI1MCBMMzAwIDE5MCBMNDgwIDI1MCBaIiBmaWxsPSIjY2JkNWUxIi8+PHRleHQgeD0iNTkwIiB5PSIzNTIiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjEyIiB0ZXh0LWFuY2hvcj0iZW5kIiBmaWxsPSIjMzM0MTU1Ij7huqJOSCBNSU5IIEjhu4xBIOKAkyB0aGF5IGLhurFuZyDhuqNuaCB0aOG6rXQ8L3RleHQ+PC9zdmc+', cap: 'Cổng chính 336 Nguyễn Trãi' },
-            { src: 'images/cong-chinh-2.jpg', fallback: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MDAgMzYwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjAiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiM4ZmQwZmYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNlOGY2ZmYiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iNjAwIiBoZWlnaHQ9IjM2MCIgZmlsbD0idXJsKCNnKSIvPjxjaXJjbGUgY3g9IjU0MCIgY3k9IjUyIiByPSIyOCIgZmlsbD0iI2ZmZTA4YSIvPjxlbGxpcHNlIGN4PSI5MCIgY3k9IjU4IiByeD0iNDQiIHJ5PSIxNSIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjkiLz48cG9seWdvbiBwb2ludHM9IjI2MCwxNTAgMzQwLDE1MCA1NjAsMzYwIDQwLDM2MCIgZmlsbD0iIzlhYTViMSIvPjxwb2x5Z29uIHBvaW50cz0iMjk2LDE1MCAzMDQsMTUwIDMxNiwzNjAgMjg0LDM2MCIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjciLz48cmVjdCB5PSIxNTAiIHdpZHRoPSI2MDAiIGhlaWdodD0iMTQiIGZpbGw9IiM4Y2MwOGEiLz48Y2lyY2xlIGN4PSI5MCIgY3k9IjEyMCIgcj0iMzgiIGZpbGw9IiMzZjllNWEiLz48cmVjdCB4PSI4NCIgeT0iMTQwIiB3aWR0aD0iMTIiIGhlaWdodD0iNDAiIGZpbGw9IiM3YTRhMmIiLz48Y2lyY2xlIGN4PSIxNzAiIGN5PSIxMjAiIHI9IjM4IiBmaWxsPSIjM2Y5ZTVhIi8+PHJlY3QgeD0iMTY0IiB5PSIxNDAiIHdpZHRoPSIxMiIgaGVpZ2h0PSI0MCIgZmlsbD0iIzdhNGEyYiIvPjxjaXJjbGUgY3g9IjQzMCIgY3k9IjEyMCIgcj0iMzgiIGZpbGw9IiMzZjllNWEiLz48cmVjdCB4PSI0MjQiIHk9IjE0MCIgd2lkdGg9IjEyIiBoZWlnaHQ9IjQwIiBmaWxsPSIjN2E0YTJiIi8+PGNpcmNsZSBjeD0iNTEwIiBjeT0iMTIwIiByPSIzOCIgZmlsbD0iIzNmOWU1YSIvPjxyZWN0IHg9IjUwNCIgeT0iMTQwIiB3aWR0aD0iMTIiIGhlaWdodD0iNDAiIGZpbGw9IiM3YTRhMmIiLz48cmVjdCB4PSIxNzAiIHk9IjYwIiB3aWR0aD0iMjYwIiBoZWlnaHQ9IjM2IiByeD0iOCIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjMTc0MDdhIiBzdHJva2Utd2lkdGg9IjMiLz48dGV4dCB4PSIzMDAiIHk9Ijg2IiBmb250LWZhbWlseT0iQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxOCIgZm9udC13ZWlnaHQ9IjcwMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iIzE3NDA3YSI+VFLhu6RDIENIw41OSCDihpIgU8OCTiBDSMONTkg8L3RleHQ+PHBhdGggZD0iTTMwMCAzMzAgTDMwMCAyMzAgTTI3MCAyNTUgTDMwMCAyMTUgTDMzMCAyNTUiIHN0cm9rZT0iI2Y1OWUwYiIgc3Ryb2tlLXdpZHRoPSIxMCIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHRleHQgeD0iNTkwIiB5PSIzNTIiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjEyIiB0ZXh0LWFuY2hvcj0iZW5kIiBmaWxsPSIjMzM0MTU1Ij7huqJOSCBNSU5IIEjhu4xBIOKAkyB0aGF5IGLhurFuZyDhuqNuaCB0aOG6rXQ8L3RleHQ+PC9zdmc+', cap: 'Từ cổng đi thẳng trục chính tới Sân Chính' }
-        ];
-        LOCATION_PHOTOS['ngo-336'] = [
-            { src: 'images/ngo-336-1.jpg', fallback: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MDAgMzYwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjAiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiM4ZmQwZmYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNlOGY2ZmYiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iNjAwIiBoZWlnaHQ9IjM2MCIgZmlsbD0idXJsKCNnKSIvPjxjaXJjbGUgY3g9IjU0MCIgY3k9IjUyIiByPSIyOCIgZmlsbD0iI2ZmZTA4YSIvPjxlbGxpcHNlIGN4PSI5MCIgY3k9IjU4IiByeD0iNDQiIHJ5PSIxNSIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjkiLz48cG9seWdvbiBwb2ludHM9IjAsMCAyMzAsMTIwIDIzMCwyNjAgMCwzNjAiIGZpbGw9IiNkNmM3YTgiLz48cG9seWdvbiBwb2ludHM9IjYwMCwwIDM3MCwxMjAgMzcwLDI2MCA2MDAsMzYwIiBmaWxsPSIjYzdkN2U2Ii8+PHJlY3QgeD0iMjMwIiB5PSIxMjAiIHdpZHRoPSIxNDAiIGhlaWdodD0iMTQwIiBmaWxsPSIjZThmNmZmIi8+PHBvbHlnb24gcG9pbnRzPSIyMzAsMjYwIDM3MCwyNjAgNjAwLDM2MCAwLDM2MCIgZmlsbD0iIzlhYTViMSIvPjxyZWN0IHg9IjYwIiB5PSI5MCIgd2lkdGg9IjQwIiBoZWlnaHQ9IjQ2IiBmaWxsPSIjNmZiNGU4IiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMyIvPjxyZWN0IHg9IjYwIiB5PSIxOTAiIHdpZHRoPSI0MCIgaGVpZ2h0PSI0NiIgZmlsbD0iIzZmYjRlOCIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjMiLz48cmVjdCB4PSI1MDAiIHk9IjkwIiB3aWR0aD0iNDAiIGhlaWdodD0iNDYiIGZpbGw9IiM2ZmI0ZTgiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIzIi8+PHJlY3QgeD0iNTAwIiB5PSIxOTAiIHdpZHRoPSI0MCIgaGVpZ2h0PSI0NiIgZmlsbD0iIzZmYjRlOCIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjMiLz48cmVjdCB4PSIyMzAiIHk9IjQwIiB3aWR0aD0iMTQwIiBoZWlnaHQ9IjM0IiByeD0iNyIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjMTc0MDdhIiBzdHJva2Utd2lkdGg9IjMiLz48dGV4dCB4PSIzMDAiIHk9IjY0IiBmb250LWZhbWlseT0iQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNyIgZm9udC13ZWlnaHQ9IjcwMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iIzE3NDA3YSI+TkfDlSAzMzY8L3RleHQ+PHBhdGggZD0iTTMwMCAzMzAgTDMwMCAyNTAgTTI3NiAyNzAgTDMwMCAyMzggTDMyNCAyNzAiIHN0cm9rZT0iI2Y1OWUwYiIgc3Ryb2tlLXdpZHRoPSI5IiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48dGV4dCB4PSI1OTAiIHk9IjM1MiIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTIiIHRleHQtYW5jaG9yPSJlbmQiIGZpbGw9IiMzMzQxNTUiPuG6ok5IIE1JTkggSOG7jEEg4oCTIHRoYXkgYuG6sW5nIOG6o25oIHRo4bqtdDwvdGV4dD48L3N2Zz4=', cap: 'Lối vào Ngõ 336 Nguyễn Trãi' },
-            { src: 'images/ngo-336-2.jpg', fallback: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MDAgMzYwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjAiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiM4ZmQwZmYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNlOGY2ZmYiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iNjAwIiBoZWlnaHQ9IjM2MCIgZmlsbD0idXJsKCNnKSIvPjxjaXJjbGUgY3g9IjU0MCIgY3k9IjUyIiByPSIyOCIgZmlsbD0iI2ZmZTA4YSIvPjxlbGxpcHNlIGN4PSI5MCIgY3k9IjU4IiByeD0iNDQiIHJ5PSIxNSIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjkiLz48cG9seWdvbiBwb2ludHM9IjI2MCwxNTAgMzQwLDE1MCA1NjAsMzYwIDQwLDM2MCIgZmlsbD0iIzlhYTViMSIvPjxwb2x5Z29uIHBvaW50cz0iMjk2LDE1MCAzMDQsMTUwIDMxNiwzNjAgMjg0LDM2MCIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjciLz48cmVjdCB5PSIxNTAiIHdpZHRoPSI2MDAiIGhlaWdodD0iMTQiIGZpbGw9IiM4Y2MwOGEiLz48Y2lyY2xlIGN4PSI5MCIgY3k9IjEyMCIgcj0iMzgiIGZpbGw9IiMzZjllNWEiLz48cmVjdCB4PSI4NCIgeT0iMTQwIiB3aWR0aD0iMTIiIGhlaWdodD0iNDAiIGZpbGw9IiM3YTRhMmIiLz48Y2lyY2xlIGN4PSIxNzAiIGN5PSIxMjAiIHI9IjM4IiBmaWxsPSIjM2Y5ZTVhIi8+PHJlY3QgeD0iMTY0IiB5PSIxNDAiIHdpZHRoPSIxMiIgaGVpZ2h0PSI0MCIgZmlsbD0iIzdhNGEyYiIvPjxjaXJjbGUgY3g9IjQzMCIgY3k9IjEyMCIgcj0iMzgiIGZpbGw9IiMzZjllNWEiLz48cmVjdCB4PSI0MjQiIHk9IjE0MCIgd2lkdGg9IjEyIiBoZWlnaHQ9IjQwIiBmaWxsPSIjN2E0YTJiIi8+PGNpcmNsZSBjeD0iNTEwIiBjeT0iMTIwIiByPSIzOCIgZmlsbD0iIzNmOWU1YSIvPjxyZWN0IHg9IjUwNCIgeT0iMTQwIiB3aWR0aD0iMTIiIGhlaWdodD0iNDAiIGZpbGw9IiM3YTRhMmIiLz48cmVjdCB4PSIxNzAiIHk9IjYwIiB3aWR0aD0iMjYwIiBoZWlnaHQ9IjM2IiByeD0iOCIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjMTc0MDdhIiBzdHJva2Utd2lkdGg9IjMiLz48dGV4dCB4PSIzMDAiIHk9Ijg2IiBmb250LWZhbWlseT0iQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxOCIgZm9udC13ZWlnaHQ9IjcwMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iIzE3NDA3YSI+TkfDlSAzMzYg4oaSIEPhu5RORyBT4buQIDI8L3RleHQ+PHBhdGggZD0iTTMwMCAzMzAgTDMwMCAyMzAgTTI3MCAyNTUgTDMwMCAyMTUgTDMzMCAyNTUiIHN0cm9rZT0iI2Y1OWUwYiIgc3Ryb2tlLXdpZHRoPSIxMCIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHRleHQgeD0iNTkwIiB5PSIzNTIiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjEyIiB0ZXh0LWFuY2hvcj0iZW5kIiBmaWxsPSIjMzM0MTU1Ij7huqJOSCBNSU5IIEjhu4xBIOKAkyB0aGF5IGLhurFuZyDhuqNuaCB0aOG6rXQ8L3RleHQ+PC9zdmc+', cap: 'Đi dọc ngõ tới Cổng số 2 và Nhà để xe' }
-        ];
-        LOCATION_PHOTOS['cong-so-2'] = [
-            { src: 'images/cong-so-2.jpg', fallback: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MDAgMzYwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjAiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiM4ZmQwZmYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNlOGY2ZmYiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iNjAwIiBoZWlnaHQ9IjM2MCIgZmlsbD0idXJsKCNnKSIvPjxjaXJjbGUgY3g9IjU0MCIgY3k9IjUyIiByPSIyOCIgZmlsbD0iI2ZmZTA4YSIvPjxlbGxpcHNlIGN4PSI5MCIgY3k9IjU4IiByeD0iNDQiIHJ5PSIxNSIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjkiLz48cmVjdCB5PSIyNTAiIHdpZHRoPSI2MDAiIGhlaWdodD0iMTEwIiBmaWxsPSIjOWFhNWIxIi8+PHJlY3QgeT0iMjk2IiB3aWR0aD0iNjAwIiBoZWlnaHQ9IjMiIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii43Ii8+PHJlY3QgeD0iNDAiIHk9IjExMCIgd2lkdGg9IjQwIiBoZWlnaHQ9IjE1MCIgZmlsbD0iI2UyZThmMCIgc3Ryb2tlPSIjOTRhM2I4IiBzdHJva2Utd2lkdGg9IjMiLz48cmVjdCB4PSI1MjAiIHk9IjExMCIgd2lkdGg9IjQwIiBoZWlnaHQ9IjE1MCIgZmlsbD0iI2UyZThmMCIgc3Ryb2tlPSIjOTRhM2I4IiBzdHJva2Utd2lkdGg9IjMiLz48cmVjdCB4PSI0MCIgeT0iODYiIHdpZHRoPSI1MjAiIGhlaWdodD0iNDAiIHJ4PSI4IiBmaWxsPSIjMTc0MDdhIi8+PHRleHQgeD0iMzAwIiB5PSIxMTQiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjZmZmIj5D4buUTkcgU+G7kCAyIChD4buUTkcgUEjhu6QpPC90ZXh0PjxyZWN0IHg9IjQ0MCIgeT0iMTcwIiB3aWR0aD0iNzAiIGhlaWdodD0iODAiIHJ4PSI2IiBmaWxsPSIjZjU5ZTBiIi8+PHRleHQgeD0iNDc1IiB5PSIyMDgiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjE0IiBmb250LXdlaWdodD0iNzAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjZmZmIj5C4bqiTyBW4buGPC90ZXh0PjxwYXRoIGQ9Ik0xMjAgMjUwIEwzMDAgMTkwIEw0ODAgMjUwIFoiIGZpbGw9IiNjYmQ1ZTEiLz48dGV4dCB4PSI1OTAiIHk9IjM1MiIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTIiIHRleHQtYW5jaG9yPSJlbmQiIGZpbGw9IiMzMzQxNTUiPuG6ok5IIE1JTkggSOG7jEEg4oCTIHRoYXkgYuG6sW5nIOG6o25oIHRo4bqtdDwvdGV4dD48L3N2Zz4=', cap: 'Cổng số 2 (cổng phụ – Ngõ 336)' }
-        ];
+        // ================= ẢNH THẬT =================
+        // Đổi tên thư mục ở 2 dòng dưới cho đúng với kho GitHub của bạn
+        const THU_MUC_KHOA = 'khoa/';
+        const THU_MUC_DIA_DIEM = 'image/';
+
+        const anhDiaDiem = (file, cap) => ({ src: THU_MUC_DIA_DIEM + file, cap });
+        const anhKhoa = (file, cap) => ({ src: THU_MUC_KHOA + file, cap });
+
+        Object.assign(LOCATION_PHOTOS, {
+            'cong-chinh': [anhDiaDiem('cong-truong.jpg', 'Cổng chính 336 Nguyễn Trãi')],
+            'cong-so-2': [anhDiaDiem('cong-so-2.jpg', 'Cổng số 2')],
+            'ngo-336': [anhDiaDiem('ngo-336-nguyen-trai.jpg', 'Ngõ 336 Nguyễn Trãi')],
+            'khu-soat-ve': [anhDiaDiem('khu-soat-ve.jpg', 'Khu vực soát vé và gửi xe')],
+            'khu-de-xe-tu-nhien': [anhDiaDiem('loi-di-de-xe-tu-nhien.jpg', 'Lối đi khu để xe bên Tự nhiên')],
+            'nha-de-xe': [anhDiaDiem('nha-de-xe.jpg', 'Nhà để xe cuối Ngõ 336')],
+            'toa-a': [anhDiaDiem('toa-a.jpg', 'Tòa A')],
+            'toa-b': [anhDiaDiem('toa-b.jpg', 'Tòa B')],
+            'toa-bc': [anhDiaDiem('toa-bc.jpg', 'Tòa B-C'), anhDiaDiem('toa-bc-2.jpg', 'Tòa B-C (ảnh 2)')],
+            'toa-bv': [anhDiaDiem('toa-bv.jpg', 'Tòa bv (Bảo vệ)')],
+            'toa-c': [anhDiaDiem('toa-c.jpg', 'Tòa C'), anhDiaDiem('toa-c-2.jpg', 'Tòa C (ảnh 2)')],
+            'toa-d': [anhDiaDiem('toa-d.jpg', 'Tòa D'), anhDiaDiem('toa-d-2.jpg', 'Tòa D (ảnh 2)')],
+            'toa-e': [anhDiaDiem('toa-e.jpg', 'Tòa E'), anhDiaDiem('toa-e-2.jpg', 'Tòa E (ảnh 2)')],
+            'toa-g': [anhDiaDiem('toa-g.jpg', 'Tòa G'), anhDiaDiem('toa-g-2.jpg', 'Tòa G (ảnh 2)'), anhDiaDiem('toa-g-3.jpg', 'Tòa G (ảnh 3)')],
+            'toa-h': [anhDiaDiem('toa-h.jpg', 'Tòa H')],
+            'toa-i': [anhDiaDiem('toa-i.jpg', 'Tòa I')],
+            'toa-m-thu-vien': [anhDiaDiem('toa-m.jpg', 'Tòa M – Thư viện ĐHQGHN')],
+            'thpt-chuyen': [anhDiaDiem('truong-chuyen-nhan-van.jpg', 'Trường THPT Chuyên KHXH&NV')],
+
+            'Khoa Chính trị và Quốc tế học': [anhKhoa('khoa-chinh-tri-hoc.jpg', 'Khoa Chính trị và Quốc tế học – Tầng 2, 4 Tòa C')],
+            'Khoa Xã hội học và Công tác xã hội': [anhKhoa('khoa-ctxh-va-xhh.jpg', 'Khoa Xã hội học và Công tác xã hội – Tầng 2 Tòa A')],
+            'Khoa Đông phương học': [anhKhoa('khoa-dong-phuong-hoc.jpg', 'Khoa Đông phương học – Tầng 2 Tòa C')],
+            'Khoa Du lịch học': [anhKhoa('khoa-du-lich-hoc.jpg', 'Khoa Du lịch học – Tầng 4 Tòa A')],
+            'Khoa Lịch sử và văn hóa': [anhKhoa('khoa-lich-su-van-hoa.jpg', 'Khoa Lịch sử và văn hóa – Tầng 3 Tòa B')],
+            'Khoa Ngôn ngữ học và Việt Nam học': [anhKhoa('khoa-ngon-ngu-hoc-va-viet-nam-hoc.jpg', 'Khoa Ngôn ngữ học và Việt Nam học – Tầng 3 Tòa A')],
+            'Khoa Nhân học và Tôn giáo học': [anhKhoa('khoa-nhan-hoc-va-ton-giao-hoc.jpg', 'Khoa Nhân học và Tôn giáo học – Tầng 3 Tòa A')],
+            'Khoa Quản trị thông tin': [anhKhoa('khoa-quan-tri-thong-tin.jpg', 'Khoa Quản trị thông tin – Tầng 4 Tòa A')],
+            'Khoa Tâm lý học': [anhKhoa('khoa-tam-ly-hoc.jpg', 'Khoa Tâm lý học – Tầng 1 Tòa D')],
+            'Khoa Triết học và Quản lý': [anhKhoa('khoa-triet-hoc-va-quan-ly.jpg', 'Khoa Triết học và Quản lý – Tầng 4, 5 Tòa B')],
+            'Trung tâm Ngoại ngữ và Hợp tác đào tạo': [anhKhoa('trung-tam-ngoai-ngu-va-dao-tao.jpg', 'Trung tâm Ngoại ngữ – Tầng 1 Tòa B'), anhKhoa('trung-tam-ngoai-ngu-va-dao-tao-2.jpg', 'Trung tâm Ngoại ngữ (ảnh 2)')],
+            'Viện Đào tạo Báo chí và Truyền thông': [anhKhoa('vien-bao-chi-va-truyen-thong.jpg', 'Viện Đào tạo Báo chí và Truyền thông – Tầng 3 Tòa C')]
+        });
         LOCATION_PHOTOS['vp-doan-hoi-c105'] = LOCATION_PHOTOS['C105'];
         // >>>>>>>>>> KẾT THÚC: TÍNH NĂNG HÌNH ẢNH (phần 1/4) <<<<<<<<<<
 
@@ -3154,15 +3119,19 @@ const ROOM_RULES = {
           ok: (f, n, num) => (f >= 1 && f <= 4 && n >= 1 && n <= 6) || num === 407 || (f === 5 && n >= 1 && n <= 3) },
     i:  { nodeId: 'toa-i',  name: 'Tòa I',   code: 'I',  hint: 'I101, I102 (Tầng 1) … I501, I502 (Tầng 5) – mỗi tầng 1 đến 5 có 2 phòng',
           ok: (f, n, num) => f >= 1 && f <= 5 && n >= 1 && n <=2 }
+,
+    d:  { nodeId: 'toa-d', name: 'Tòa D', code: 'D', ok: (f) => f >= 1 },
+    e:  { nodeId: 'toa-e', name: 'Tòa E', code: 'E', hint: 'các tầng 1 đến 8', ok: (f) => f >= 1 && f <= 8 },
+    h:  { nodeId: 'toa-h', name: 'Tòa H', code: 'H', ok: (f) => f >= 1 }
 };
 const rq = q.replace(/b\s*-\s*c/g, 'bc');
-const rHit = rq.match(/(^|[^a-zà-ỹ0-9])(bc|a|b|c|g|i)\s*[.\-_]?\s*(\d{3})(?!\d)/) ||
-             rq.match(/(^|\D)(\d{3})\s*(?:tòa|nhà)\s*(bc|a|b|c|g|i)(?![a-zà-ỹ])/);
+const rHit = rq.match(/(^|[^a-zà-ỹ0-9])(bc|a|b|c|d|e|g|h|i)\s*[.\-_]?\s*(\d{3})(?!\d)/) ||
+             rq.match(/(^|\D)(\d{3})\s*(?:tòa|nhà)\s*(bc|a|b|c|d|e|g|h|i)(?![a-zà-ỹ])/);
 let roomResult = null;
 if (rHit) {
     const letter = isNaN(rHit[2]) ? rHit[2] : rHit[3];
     const num = parseInt(isNaN(rHit[2]) ? rHit[3] : rHit[2], 10);
-    const rule = (letter === 'c' && num === 105) ? null : ROOM_RULES[letter];   // C105 = VP Đoàn, Hội -> để mục tìm kiếm riêng xử lý
+    const rule = (letter === 'c' && num === 105) || (letter === 'e' && (num === 102 || num === 105)) ? null : ROOM_RULES[letter];   // C105 = VP Đoàn, Hội -> để mục tìm kiếm riêng xử lý
     if (rule) {
     const floor = Math.floor(num / 100);
     const base = roomSearchDB.find(it => it.nodeId === rule.nodeId && it.keys.some(k => k.startsWith('tòa')));
@@ -3182,7 +3151,7 @@ if (rHit) {
             badge: rule.name,
             title: `Không có phòng ${rule.code}${num} ở ${rule.name}`,
             time: base ? base.time : '~2 phút đi bộ',
-            direction: `${rule.name} hiện có các phòng: ${rule.hint}.`,
+            direction: rule.hint ? `${rule.name} hiện có các phòng: ${rule.hint}.` : `Hãy kiểm tra lại số phòng ở ${rule.name}.`,
             tip: 'Hãy kiểm tra lại mã phòng, hoặc bấm "Xem trên bản đồ" để định vị tòa.'
         };
     }
