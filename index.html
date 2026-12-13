@@ -2968,26 +2968,7 @@
         //  Mỗi địa điểm có thể có nhiều ảnh. "cap" là chú thích ngắn dưới ảnh (không bắt buộc).
         //  Ví dụ (bỏ dấu // ở đầu dòng để dùng):
         // =====================================================================
-        const LOCATION_PHOTOS = {
-            // ---- ẢNH MINH HỌA (vẽ sẵn để xem hiệu quả) – xóa các dòng này rồi thêm ảnh thật của bạn ----
-			            'Khoa Du lịch học': [ { src: 'images/khoa-du-lich-hoc.jpg', cap: 'Cửa Khoa Du lịch học – P.401–P407, Tầng 4 Tòa A' } ],
-            'Khoa Quản trị thông tin': [ { src: 'images/khoa-quan-tri-thong-tin.jpg', cap: 'Cửa Khoa Quản trị thông tin – P.408–P414, Tầng 4 Tòa A' } ],
-            'Khoa Nhân học và Tôn giáo học': [ { src: 'images/khoa-nhan-hoc-ton-giao-hoc.jpg', cap: 'Cửa Khoa Nhân học và Tôn giáo học – P.308–P314, Tầng 3 Tòa A' } ],
-            'Khoa Ngôn ngữ học và Việt Nam học': [
-                { src: 'images/khoa-ngon-ngu-hoc.jpg', cap: 'Khoa Ngôn ngữ học và Việt Nam học – Trụ sở 1: P.301–P307, Tầng 3 Tòa A' }],
-            'Khoa Xã hội học và Công tác xã hội': [ { src: 'images/khoa-ctxh-va-xhh.jpg', cap: 'Cửa Khoa Xã hội học và Công tác xã hội – P.208–P214, Tầng 2 Tòa A' } ],
-            'Khoa Triết học và Quản lý': [ { src: 'images/khoa-triet-hoc-quan-ly-anh1.jpg', cap: 'Khoa Triết học và Quản lý – Tầng 4, 5 Tòa B' } ],
-            'Khoa Lưu trữ học và Quản trị văn phòng': [ { src: 'images/khoa-luu-tru-hoc.jpg', cap: 'Cửa Khoa Lưu trữ học và Quản trị văn phòng – P.408–P414, Tầng 4 Tòa B' } ],
-            'Khoa Lịch sử và văn hóa': [ { src: 'images/khoa-lich-su-van-hoa-anh1.jpg', cap: 'Cửa Khoa Lịch sử và văn hóa – P.301–P307, Tầng 3 Tòa B' } ],
-            'Khoa Văn học': [ { src: 'images/khoa-van-hoc.jpg', cap: 'Cửa Khoa Văn học – P.308–P314, Tầng 3 Tòa B' } ],
-            'Trung tâm Ngoại ngữ và Hợp tác đào tạo': [ { src: 'images/trung-tam-ngoai-ngu.jpg', cap: 'Trung tâm Ngoại ngữ và Hợp tác đào tạo – P.105, P.106, Tầng 1 Tòa B' } ],
-            'Viện Đào tạo Báo chí và Truyền thông': [ { src: 'images/vien-bao-chi-va-truyen-thong.jpg', cap: 'Viện Đào tạo Báo chí và Truyền thông – P.308–P314, Tầng 3 Tòa C' } ],
-            'Khoa Đông phương học': [ { src: 'images/khoa-dong-phuong-hoc.jpg', cap: 'Cửa Khoa Đông phương học – P.201–P207, Tầng 2 Tòa C' } ],
-            'Khoa Chính trị và Quốc tế học': [ { src: 'images/khoa-chinh-tri-hoc.jpg', cap: 'Khoa Chính trị và Quốc tế học – Tầng 2, 4 Tòa C' } ],
-            'Khoa Tâm lý học': [ { src: 'images/khoa-tam-ly-hoc.jpg', cap: 'Khoa Tâm lý học – Tầng 1 Tòa D' } ],
-            'Bảo tàng Lịch sử và Văn hoá': [ { src: 'images/bao-tang-lich-su-van-hoa-anh1.jpg', cap: 'Bảo tàng Lịch sử và Văn hoá – Tầng 3, 4 Tòa D' } ],
-            'Viện Chính sách, đổi mới và khoa học liên ngành': [ { src: 'images/vien-chinh-sach.jpg', cap: 'Viện Chính sách, đổi mới và khoa học liên ngành – Tầng 7 Nhà M' } ],
-			};
+        const LOCATION_PHOTOS = {};   // ảnh thật được khai báo ở khối 'ẢNH THẬT' bên dưới
 
         var focusedUnit = null;   // khoa đang được "Định vị" (để hiện ảnh riêng của khoa đó)
         function renderUnitPhotos(nodeId) {
@@ -3070,7 +3051,7 @@
             'khu-soat-ve': [anhDiaDiem('khu-soat-ve.jpg', 'Khu vực soát vé và gửi xe')],
             'khu-de-xe-tu-nhien': [anhDiaDiem('loi-di-de-xe-tu-nhien.jpg', 'Lối đi khu để xe bên Tự nhiên')],
             'nha-de-xe': [anhDiaDiem('nha-de-xe.jpg', 'Nhà để xe cuối Ngõ 336')],
-            'toa-a': [anhDiaDiem('toa-a.jpg', 'Tòa A')],
+            'toa-a': [anhDiaDiem('toa-a.jpg', 'Tòa A'), anhKhoa('vien-khoa-hoc-phat-trien-va-viet-nam-hoc.jpg', 'Viện Việt Nam học và Khoa học phát triển – Tầng 1–3 Tòa A')],
             'toa-b': [anhDiaDiem('toa-b.jpg', 'Tòa B')],
             'toa-bc': [anhDiaDiem('toa-bc.jpg', 'Tòa B-C'), anhDiaDiem('toa-bc-2.jpg', 'Tòa B-C (ảnh 2)')],
             'toa-bv': [anhDiaDiem('toa-bv.jpg', 'Tòa bv (Bảo vệ)')],
@@ -3079,12 +3060,16 @@
             'toa-e': [anhDiaDiem('toa-e.jpg', 'Tòa E'), anhDiaDiem('toa-e-2.jpg', 'Tòa E (ảnh 2)')],
             'toa-g': [anhDiaDiem('toa-g.jpg', 'Tòa G'), anhDiaDiem('toa-g-2.jpg', 'Tòa G (ảnh 2)'), anhDiaDiem('toa-g-3.jpg', 'Tòa G (ảnh 3)')],
             'toa-h': [anhDiaDiem('toa-h.jpg', 'Tòa H')],
-            'toa-i': [anhDiaDiem('toa-i.jpg', 'Tòa I')],
+            'toa-i': [anhDiaDiem('toa-i.jpg', 'Tòa I'), anhDiaDiem('toa-i-2.jpg', 'Tòa I (ảnh 2)')],
+            'khu-de-xe-ussh': [anhDiaDiem('khu-de-xe-ussh.jpg', 'Khu vực để xe USSH'), anhDiaDiem('khu-de-xe-ussh-2.jpg', 'Khu vực để xe USSH (ảnh 2)')],
+            'vp-doan-hoi': [anhDiaDiem('toa-tu-hoc.jpg', 'Phòng tự học'), anhDiaDiem('toa-tu-hoc-2.jpg', 'Phòng tự học (ảnh 2)')],
+            'C105': [anhDiaDiem('vp-doan-hoi.jpg', 'VP Đoàn, Hội – phòng C105'), anhDiaDiem('vp-doan.jpg', 'VP Đoàn, Hội (ảnh 2)')],
             'toa-m-thu-vien': [anhDiaDiem('toa-m.jpg', 'Tòa M – Thư viện ĐHQGHN')],
             'thpt-chuyen': [anhDiaDiem('truong-chuyen-nhan-van.jpg', 'Trường THPT Chuyên KHXH&NV')],
 
             'Khoa Chính trị và Quốc tế học': [anhKhoa('khoa-chinh-tri-hoc.jpg', 'Khoa Chính trị và Quốc tế học – Tầng 2, 4 Tòa C')],
             'Khoa Xã hội học và Công tác xã hội': [anhKhoa('khoa-ctxh-va-xhh.jpg', 'Khoa Xã hội học và Công tác xã hội – Tầng 2 Tòa A')],
+            'Khoa Văn học': [anhKhoa('khoa-van-hoc.jpg', 'Khoa Văn học – Tầng 3 Tòa B'), anhKhoa('khoa-van-hoc-2.jpg', 'Khoa Văn học (ảnh 2)')],
             'Khoa Đông phương học': [anhKhoa('khoa-dong-phuong-hoc.jpg', 'Khoa Đông phương học – Tầng 2 Tòa C')],
             'Khoa Du lịch học': [anhKhoa('khoa-du-lich-hoc.jpg', 'Khoa Du lịch học – Tầng 4 Tòa A')],
             'Khoa Lịch sử và văn hóa': [anhKhoa('khoa-lich-su-van-hoa.jpg', 'Khoa Lịch sử và văn hóa – Tầng 3 Tòa B')],
