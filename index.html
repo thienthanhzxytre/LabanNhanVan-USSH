@@ -34,6 +34,9 @@
         }
     </script>
     <style>
+        html, body { max-width: 100%; overflow-x: hidden; }
+        #map-grid > *, #map-sidebar > * { min-width: 0; }
+        #map-sidebar img, #map-sidebar figure { max-width: 100%; }
         body {
             background-color: #F8FAFC;
             color: #0F172A;
@@ -111,7 +114,7 @@
     <header class="sticky top-0 z-40 bg-usshNavy/95 backdrop-blur-md text-white border-b border-white/10 shadow-lg">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
             <!-- Brand Identity -->
-            <a href="#" class="flex items-center gap-3 group shrink-0">
+            <a href="#" class="flex items-center gap-2.5 sm:gap-3 group min-w-0 shrink">
                 <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-400 to-amber-500 text-usshNavy flex items-center justify-center shadow-md group-hover:rotate-12 transition-transform">
                     <i class="fa-regular fa-compass text-xl font-bold"></i>
                 </div>
@@ -120,7 +123,7 @@
                         <span class="font-display font-extrabold text-base sm:text-lg tracking-tight leading-none">USSH Compass</span>
                         <span class="hidden sm:inline-block text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-amber-400/20 text-amber-300 border border-amber-400/30">VNU-USSH</span>
                     </div>
-                    <span class="text-[11px] text-blue-200 block mt-0.5">La bàn Nhân văn • 336 Nguyễn Trãi</span>
+                    <span class="text-[11px] text-blue-200 block mt-0.5 truncate">La bàn Nhân văn • 336 Nguyễn Trãi</span>
                 </div>
             </a>
 
@@ -149,7 +152,7 @@
                     <i class="fa-solid fa-users text-amber-400"></i> The Navigators
                 </span>
                 <a href="#tram-qr-section" class="px-3 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-usshNavy font-display font-bold text-xs shadow transition-colors">
-                    <i class="fa-solid fa-qrcode mr-1"></i> QR chỉ dẫn vị trí
+                    <i class="fa-solid fa-qrcode sm:mr-1"></i> <span class="hidden min-[400px]:inline">QR chỉ dẫn vị trí</span><span class="min-[400px]:hidden">QR</span>
                 </a>
             </div>
         </div>
@@ -343,9 +346,9 @@
             </div>
 
             <!-- Interactive SVG Map (9 cols) & Detail Inspector (3 cols) -->
-            <div id="map-grid" class="grid lg:grid-cols-12 xl:grid-cols-[minmax(0,1fr)_310px] 2xl:grid-cols-[minmax(0,1fr)_340px] gap-5 items-start">
+            <div id="map-grid" class="grid grid-cols-1 lg:grid-cols-12 xl:grid-cols-[minmax(0,1fr)_310px] 2xl:grid-cols-[minmax(0,1fr)_340px] gap-5 items-start">
                 <!-- LEFT: 2D ARCHITECTURAL SVG MAP -->
-                <div class="lg:col-span-8 xl:col-span-1 bg-white rounded-3xl border border-slate-200 shadow-sm p-3 sm:p-3.5 flex flex-col justify-start">
+                <div class="min-w-0 lg:col-span-8 xl:col-span-1 bg-white rounded-3xl border border-slate-200 shadow-sm p-3 sm:p-3.5 flex flex-col justify-start">
                     <!-- Map Toolbar -->
                     <div class="flex flex-wrap items-center justify-between gap-2.5 pb-3 border-b border-slate-100">
                         <div class="flex flex-wrap items-center gap-2 text-xs">
@@ -848,7 +851,7 @@
                 </div>
 
                 <!-- RIGHT: DETAIL INSPECTOR PANEL (3 cols on xl) -->
-                <div id="map-sidebar" class="lg:col-span-4 xl:col-span-1 bg-white rounded-3xl border border-slate-200 shadow-sm p-5 flex flex-col justify-start">
+                <div id="map-sidebar" class="min-w-0 lg:col-span-4 xl:col-span-1 bg-white rounded-3xl border border-slate-200 shadow-sm p-5 flex flex-col justify-start">
                     <div>
                         <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
                             <span id="detail-badge" class="px-3 py-1 rounded-full bg-rose-100 text-rose-800 text-xs font-bold">
@@ -1090,7 +1093,7 @@
                 </p>
             </div>
 
-            <div class="grid lg:grid-cols-12 gap-8 items-start">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
                 <!-- Left: 5 Tình huống thực tế VNU-USSH -->
                 <div class="lg:col-span-5 space-y-2.5" id="guide-list"></div>
 
@@ -1167,7 +1170,7 @@
                 </p>
             </div>
 
-            <div class="grid lg:grid-cols-12 gap-8 items-center">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
                 <div class="lg:col-span-7 grid sm:grid-cols-3 gap-4">
                     <!-- QR 1 -->
                     <div class="bg-white/10 border border-white/15 rounded-3xl p-5 backdrop-blur-sm flex flex-col justify-between">
@@ -1268,7 +1271,7 @@
 
     <!-- ================= 7. GÓC PHẢN HỒI CỘNG ĐỒNG SINH VIÊN USSH ================= -->
     <section id="phan-hoi" class="py-14 sm:py-20 bg-bgCanvas">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 grid lg:grid-cols-12 gap-8 items-start">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             <div class="lg:col-span-6 bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-sm">
                 <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-usshBlue bg-blue-100 px-3 py-1 rounded-full">
                     <i class="fa-solid fa-bullhorn"></i> Đóng góp dữ liệu cộng đồng
@@ -3034,10 +3037,10 @@
             head.textContent = title || 'Hình ảnh nhận diện địa điểm';
             box.appendChild(head);
             const row = document.createElement('div');
-            row.style.cssText = 'display:flex;gap:10px;overflow-x:auto;padding-bottom:4px';
+            row.style.cssText = 'display:flex;gap:10px;overflow-x:auto;padding-bottom:4px;max-width:100%;min-width:0;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch';
             list.forEach(item => {
                 const fig = document.createElement('figure');
-                fig.style.cssText = 'flex:0 0 auto;width:min(240px,70vw);margin:0';
+                fig.style.cssText = 'flex:0 0 auto;width:min(240px,70vw);margin:0;scroll-snap-align:start';
                 const img = document.createElement('img');
                 img.src = item.src; img.alt = item.cap || 'Ảnh địa điểm'; img.loading = 'lazy'; let curSrc = item.src;
                 img.style.cssText = 'width:100%;height:150px;object-fit:cover;border-radius:12px;cursor:zoom-in;background:#cbd5e1';
